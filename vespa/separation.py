@@ -1,12 +1,11 @@
-"""VESPA separation head: harmonic-comb prior from the transcriber's F0 + learned per-slot STFT mask.
-Copied from the research code (mpe/sep.py)."""
+"""VESPA separation head: harmonic-comb prior from the transcriber's F0 + learned per-slot STFT mask."""
 from __future__ import annotations
 
 import numpy as np
 import torch
 import torch.nn as nn
 
-from .network import CENTS_PER_BIN, F_REF, NUM_BINS
+from m0tet.network import CENTS_PER_BIN, F_REF, NUM_BINS
 
 BIN_FREQS = F_REF * (2.0 ** (np.arange(NUM_BINS, dtype=np.float64) * CENTS_PER_BIN / 1200.0))
 INACTIVE_BIN = NUM_BINS

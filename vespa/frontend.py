@@ -1,5 +1,4 @@
-"""PQ-STFT front end of the transcriber (two STFT scales, 4096 + 16384, sampled on the 20-cent pitch grid).
-Copied from the research code (mpe/features.py, PiecewiseCQHarmonicSTFT)."""
+"""PQ-STFT front end of the transcriber: two STFT scales (4096 + 16384) sampled on the 20-cent pitch grid."""
 from __future__ import annotations
 
 from typing import Optional, Tuple
@@ -9,7 +8,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from .network import CENTS_PER_BIN, F_REF, NUM_BINS
+from m0tet.network import CENTS_PER_BIN, F_REF, NUM_BINS
 
 
 class PiecewiseCQHarmonicSTFT(nn.Module):

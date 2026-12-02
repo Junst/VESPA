@@ -19,10 +19,11 @@ import yaml
 from scipy.optimize import linear_sum_assignment
 
 from .frontend import PiecewiseCQHarmonicSTFT
-from .network import ConformerVoiceMPE
+from m0tet.network import ConformerVoiceMPE
 from .separation import SepMaskHead, apply_masks, harmonic_prior, predicted_f0_hz
 
-DEFAULT_REPO = "solbon1212/vespa"
+DEFAULT_REPO = "solbon1212/vespa"        # separation head
+TRANSCRIBER_REPO = "solbon1212/m0tet"     # frozen transcriber: the M0TET PQ-STFT checkpoint (repo root)
 
 
 def _build_transcriber(cfg: dict):
@@ -59,19 +60,24 @@ class VESPA(nn.Module):
         self.eval().requires_grad_(False)
 
     @classmethod
-    def from_pretrained(cls, repo_or_dir: str = DEFAULT_REPO, revision: Optional[str] = None,
-                        token: Optional[str] = None, device: Union[str, torch.device, None] = None) -> "VESPA":
-        """Load transcriber/ and head/ (model.safetensors + config) from a local folder or a Hub repo."""
+    def from_pretrained(cls, repo_or_dir: str = DEFAULT_REPO, transcriber: str = TRANSCRIBER_REPO,
+                        revision: Optional[str] = None, token: Optional[str] = None,
+                        device: Union[str, torch.device, None] = None) -> "VESPA":
+        """Load the separation head (head/ in `repo_or_dir`) and the M0TET transcriber (root of `transcriber`),
+        each from a local folder or a Hugging Face Hub repo."""
         from safetensors.torch import load_file
-        root = Path(repo_or_dir)
-        if root.is_dir():
-            get = lambda f: str(root / f)
-        else:
+
+        def getter(repo):
+            root = Path(repo)
+            if root.is_dir():
+                return lambda f: str(root / f)
             from huggingface_hub import hf_hub_download
-            get = lambda f: hf_hub_download(repo_or_dir, f, revision=revision, token=token)
-        cfg = yaml.safe_load(open(get("transcriber/train_config.yaml")))
-        head_cfg = json.load(open(get("head/config.json")))
-        m = cls(cfg, head_cfg, load_file(get("transcriber/model.safetensors")), load_file(get("head/model.safetensors")))
+            return lambda f: hf_hub_download(repo, f, revision=revision if repo == repo_or_dir else None, token=token)
+
+        get_h, get_t = getter(repo_or_dir), getter(transcriber)
+        cfg = yaml.safe_load(open(get_t("train_config.yaml")))
+        head_cfg = json.load(open(get_h("head/config.json")))
+        m = cls(cfg, head_cfg, load_file(get_t("model.safetensors")), load_file(get_h("head/model.safetensors")))
         return m.to(device or ("cuda" if torch.cuda.is_available() else "cpu"))
 
     def train(self, mode: bool = True):

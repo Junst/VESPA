@@ -1,6 +1,6 @@
 # VESPA: Voice-flexible Ensemble Separation via Pitch-informed Analysis
 
-**[Project page](https://junst.github.io/VESPA/)** · **[Model weights (Hugging Face)](https://huggingface.co/solbon1212/vespa)** · AAAI 2027
+**[Project page](https://junst.github.io/VESPA/)** · **[🤗 Hugging Face](https://huggingface.co/solbon1212/vespa)** · AAAI 2027
 
 VESPA separates an a cappella ensemble recording into one waveform per singer. A frozen
 voice-flexible multi-pitch estimator ([M0TET](https://github.com/Junst/M0TET)) predicts an F0 trajectory,
@@ -32,6 +32,9 @@ out["sources"]   # (5, L) one waveform per slot, at the input sample rate
 out["active"]    # (5,) True for slots that carry a singer
 out["f0"]        # (5, T) Hz per slot, 0 where silent; out["times"] gives the frame times
 ```
+
+The separation head is downloaded from `solbon1212/vespa` and the frozen transcriber from the default
+checkpoint of [`solbon1212/m0tet`](https://huggingface.co/solbon1212/m0tet); the `m0tet` package is installed as a dependency.
 
 Input is mixed to mono and resampled to 44.1 kHz internally. Long recordings are processed in
 30 s segments, and slots are linked across segments by their timbre embeddings.
