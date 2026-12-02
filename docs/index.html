@@ -40,7 +40,8 @@ section{max-width:1100px;margin:0 auto;padding:40px 16px 8px}
 section h2{font-size:26px;margin:0 0 12px}
 .prose{max-width:780px}
 .lead{font-size:17px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid{display:grid;grid-template-columns:1fr;gap:18px}
+.secnote{color:var(--mut);margin:-4px 0 8px}
 @media(max-width:860px){.grid{grid-template-columns:1fr} header h1{font-size:34px} .dsel{margin-left:0;padding-left:0;border-left:0}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 10px;min-width:0}
 .card-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
@@ -111,62 +112,56 @@ footer{max-width:1100px;margin:40px auto 0;padding:24px 16px 60px;color:var(--mu
 
 <section id="demos">
   <h2>Audio demos</h2>
+  <p class="prose secnote">Lines: the F<sub>0</sub> the transcriber predicts for each separated voice. Click a line to solo that voice from there;
+  use the voice buttons to mute or unmute voices.</p>
   <div class="dset" data-set="jac">
   <h3 class="set">jaCappella official test songs (unseen)</h3>
   <div class="grid">
 <article class="card" data-id="jac_hiraitahiraita_le_al_ba" data-v="3">
   <div class="card-h"><h3>jaCappella &mdash; Enka &ldquo;Hiraitahiraita&rdquo;</h3>
     <span class="badge hi">3 voices &middot; 19.4 dB</span></div>
-  <p class="clip">0&ndash;12 s of the recording</p>
   <div class="mixer">
     <button type="button" class="play" aria-label="Play">&#9654; Play</button>
     <span class="src" role="group" aria-label="Source"><button type="button" data-src="vespa" aria-pressed="true">VESPA</button><button type="button" data-src="tfgridnet" aria-pressed="false">TF-GridNet</button><button type="button" data-src="blind" aria-pressed="false">VESPA w/o pitch</button><button type="button" data-src="acs" aria-pressed="false">ACappellaSet HTDemucs</button><button type="button" data-src="sepformer" aria-pressed="false">SepFormer</button><button type="button" data-src="convtasnet" aria-pressed="false">Conv-TasNet</button><button type="button" data-src="ref" aria-pressed="false">Reference</button><button type="button" data-src="mix" aria-pressed="false">Mixture</button></span>
   </div>
   <div class="chips"></div>
   <div class="plot"><div class="playhead"></div></div>
-  <p class="cap">Lines: the F<sub>0</sub> the transcriber predicts for each separated voice. Click a line to solo that voice from there; use the voice buttons to mute or unmute voices.</p>
   <details><summary>Per-voice files</summary>
   <table class="voices"><thead><tr><th></th><th>SI-SDR</th><th>Reference</th><th>VESPA</th></tr></thead><tbody><tr><td class="vl">Lead</td><td class="db">21.4 dB</td><td><audio preload="none" controls src="audio/jac_hiraitahiraita_le_al_ba/ref_v1.mp3"></audio></td><td><audio preload="none" controls src="audio/jac_hiraitahiraita_le_al_ba/vespa_v1.mp3"></audio></td></tr><tr><td class="vl">Alto</td><td class="db">18.0 dB</td><td><audio preload="none" controls src="audio/jac_hiraitahiraita_le_al_ba/ref_v2.mp3"></audio></td><td><audio preload="none" controls src="audio/jac_hiraitahiraita_le_al_ba/vespa_v2.mp3"></audio></td></tr><tr><td class="vl">Bass</td><td class="db">18.8 dB</td><td><audio preload="none" controls src="audio/jac_hiraitahiraita_le_al_ba/ref_v3.mp3"></audio></td><td><audio preload="none" controls src="audio/jac_hiraitahiraita_le_al_ba/vespa_v3.mp3"></audio></td></tr></tbody></table></details>
 </article>
 <article class="card" data-id="jac_anomachikonomachi_so_al_ba" data-v="3">
   <div class="card-h"><h3>jaCappella &mdash; Punk rock &ldquo;Anomachikonomachi&rdquo;</h3>
     <span class="badge hi">3 voices &middot; 17.5 dB</span></div>
-  <p class="clip">0&ndash;12 s of the recording</p>
   <div class="mixer">
     <button type="button" class="play" aria-label="Play">&#9654; Play</button>
     <span class="src" role="group" aria-label="Source"><button type="button" data-src="vespa" aria-pressed="true">VESPA</button><button type="button" data-src="tfgridnet" aria-pressed="false">TF-GridNet</button><button type="button" data-src="blind" aria-pressed="false">VESPA w/o pitch</button><button type="button" data-src="acs" aria-pressed="false">ACappellaSet HTDemucs</button><button type="button" data-src="sepformer" aria-pressed="false">SepFormer</button><button type="button" data-src="convtasnet" aria-pressed="false">Conv-TasNet</button><button type="button" data-src="ref" aria-pressed="false">Reference</button><button type="button" data-src="mix" aria-pressed="false">Mixture</button></span>
   </div>
   <div class="chips"></div>
   <div class="plot"><div class="playhead"></div></div>
-  <p class="cap">Lines: the F<sub>0</sub> the transcriber predicts for each separated voice. Click a line to solo that voice from there; use the voice buttons to mute or unmute voices.</p>
   <details><summary>Per-voice files</summary>
   <table class="voices"><thead><tr><th></th><th>SI-SDR</th><th>Reference</th><th>VESPA</th></tr></thead><tbody><tr><td class="vl">Soprano</td><td class="db">17.0 dB</td><td><audio preload="none" controls src="audio/jac_anomachikonomachi_so_al_ba/ref_v1.mp3"></audio></td><td><audio preload="none" controls src="audio/jac_anomachikonomachi_so_al_ba/vespa_v1.mp3"></audio></td></tr><tr><td class="vl">Alto</td><td class="db">18.1 dB</td><td><audio preload="none" controls src="audio/jac_anomachikonomachi_so_al_ba/ref_v2.mp3"></audio></td><td><audio preload="none" controls src="audio/jac_anomachikonomachi_so_al_ba/vespa_v2.mp3"></audio></td></tr><tr><td class="vl">Bass</td><td class="db">17.3 dB</td><td><audio preload="none" controls src="audio/jac_anomachikonomachi_so_al_ba/ref_v3.mp3"></audio></td><td><audio preload="none" controls src="audio/jac_anomachikonomachi_so_al_ba/vespa_v3.mp3"></audio></td></tr></tbody></table></details>
 </article>
 <article class="card" data-id="jac_sunayama_so_al_te_ba" data-v="4">
   <div class="card-h"><h3>jaCappella &mdash; EDM &ldquo;Sunayama&rdquo;</h3>
     <span class="badge hi">4 voices &middot; 11.2 dB</span></div>
-  <p class="clip">5&ndash;17 s of the recording</p>
   <div class="mixer">
     <button type="button" class="play" aria-label="Play">&#9654; Play</button>
     <span class="src" role="group" aria-label="Source"><button type="button" data-src="vespa" aria-pressed="true">VESPA</button><button type="button" data-src="tfgridnet" aria-pressed="false">TF-GridNet</button><button type="button" data-src="blind" aria-pressed="false">VESPA w/o pitch</button><button type="button" data-src="acs" aria-pressed="false">ACappellaSet HTDemucs</button><button type="button" data-src="sepformer" aria-pressed="false">SepFormer</button><button type="button" data-src="convtasnet" aria-pressed="false">Conv-TasNet</button><button type="button" data-src="ref" aria-pressed="false">Reference</button><button type="button" data-src="mix" aria-pressed="false">Mixture</button></span>
   </div>
   <div class="chips"></div>
   <div class="plot"><div class="playhead"></div></div>
-  <p class="cap">Lines: the F<sub>0</sub> the transcriber predicts for each separated voice. Click a line to solo that voice from there; use the voice buttons to mute or unmute voices.</p>
   <details><summary>Per-voice files</summary>
   <table class="voices"><thead><tr><th></th><th>SI-SDR</th><th>Reference</th><th>VESPA</th></tr></thead><tbody><tr><td class="vl">Soprano</td><td class="db">13.1 dB</td><td><audio preload="none" controls src="audio/jac_sunayama_so_al_te_ba/ref_v1.mp3"></audio></td><td><audio preload="none" controls src="audio/jac_sunayama_so_al_te_ba/vespa_v1.mp3"></audio></td></tr><tr><td class="vl">Alto</td><td class="db">10.8 dB</td><td><audio preload="none" controls src="audio/jac_sunayama_so_al_te_ba/ref_v2.mp3"></audio></td><td><audio preload="none" controls src="audio/jac_sunayama_so_al_te_ba/vespa_v2.mp3"></audio></td></tr><tr><td class="vl">Tenor</td><td class="db">9.8 dB</td><td><audio preload="none" controls src="audio/jac_sunayama_so_al_te_ba/ref_v3.mp3"></audio></td><td><audio preload="none" controls src="audio/jac_sunayama_so_al_te_ba/vespa_v3.mp3"></audio></td></tr><tr><td class="vl">Bass</td><td class="db">10.9 dB</td><td><audio preload="none" controls src="audio/jac_sunayama_so_al_te_ba/ref_v4.mp3"></audio></td><td><audio preload="none" controls src="audio/jac_sunayama_so_al_te_ba/vespa_v4.mp3"></audio></td></tr></tbody></table></details>
 </article>
 <article class="card" data-id="jac_dongurikorokoro_le_al_te_ba" data-v="4">
   <div class="card-h"><h3>jaCappella &mdash; Bossa nova &ldquo;Dongurikorokoro&rdquo;</h3>
     <span class="badge hi">4 voices &middot; 9.4 dB</span></div>
-  <p class="clip">2&ndash;14 s of the recording</p>
   <div class="mixer">
     <button type="button" class="play" aria-label="Play">&#9654; Play</button>
     <span class="src" role="group" aria-label="Source"><button type="button" data-src="vespa" aria-pressed="true">VESPA</button><button type="button" data-src="tfgridnet" aria-pressed="false">TF-GridNet</button><button type="button" data-src="blind" aria-pressed="false">VESPA w/o pitch</button><button type="button" data-src="acs" aria-pressed="false">ACappellaSet HTDemucs</button><button type="button" data-src="sepformer" aria-pressed="false">SepFormer</button><button type="button" data-src="convtasnet" aria-pressed="false">Conv-TasNet</button><button type="button" data-src="ref" aria-pressed="false">Reference</button><button type="button" data-src="mix" aria-pressed="false">Mixture</button></span>
   </div>
   <div class="chips"></div>
   <div class="plot"><div class="playhead"></div></div>
-  <p class="cap">Lines: the F<sub>0</sub> the transcriber predicts for each separated voice. Click a line to solo that voice from there; use the voice buttons to mute or unmute voices.</p>
   <details><summary>Per-voice files</summary>
   <table class="voices"><thead><tr><th></th><th>SI-SDR</th><th>Reference</th><th>VESPA</th></tr></thead><tbody><tr><td class="vl">Lead</td><td class="db">8.3 dB</td><td><audio preload="none" controls src="audio/jac_dongurikorokoro_le_al_te_ba/ref_v1.mp3"></audio></td><td><audio preload="none" controls src="audio/jac_dongurikorokoro_le_al_te_ba/vespa_v1.mp3"></audio></td></tr><tr><td class="vl">Alto</td><td class="db">9.0 dB</td><td><audio preload="none" controls src="audio/jac_dongurikorokoro_le_al_te_ba/ref_v2.mp3"></audio></td><td><audio preload="none" controls src="audio/jac_dongurikorokoro_le_al_te_ba/vespa_v2.mp3"></audio></td></tr><tr><td class="vl">Tenor</td><td class="db">10.2 dB</td><td><audio preload="none" controls src="audio/jac_dongurikorokoro_le_al_te_ba/ref_v3.mp3"></audio></td><td><audio preload="none" controls src="audio/jac_dongurikorokoro_le_al_te_ba/vespa_v3.mp3"></audio></td></tr><tr><td class="vl">Bass</td><td class="db">10.0 dB</td><td><audio preload="none" controls src="audio/jac_dongurikorokoro_le_al_te_ba/ref_v4.mp3"></audio></td><td><audio preload="none" controls src="audio/jac_dongurikorokoro_le_al_te_ba/vespa_v4.mp3"></audio></td></tr></tbody></table></details>
 </article></div>
@@ -177,28 +172,24 @@ footer{max-width:1100px;margin:40px auto 0;padding:24px 16px 60px;color:var(--mu
 <article class="card" data-id="esmuc_dg_se_short2_sa" data-v="2">
   <div class="card-h"><h3>ESMUC &mdash; Der Greis (excerpt 2)</h3>
     <span class="badge hi">2 voices &middot; 9.3 dB</span></div>
-  <p class="clip">2&ndash;14 s of the recording</p>
   <div class="mixer">
     <button type="button" class="play" aria-label="Play">&#9654; Play</button>
     <span class="src" role="group" aria-label="Source"><button type="button" data-src="vespa" aria-pressed="true">VESPA</button><button type="button" data-src="tfgridnet" aria-pressed="false">TF-GridNet</button><button type="button" data-src="blind" aria-pressed="false">VESPA w/o pitch</button><button type="button" data-src="acs" aria-pressed="false">ACappellaSet HTDemucs</button><button type="button" data-src="sepformer" aria-pressed="false">SepFormer</button><button type="button" data-src="convtasnet" aria-pressed="false">Conv-TasNet</button><button type="button" data-src="ref" aria-pressed="false">Reference</button><button type="button" data-src="mix" aria-pressed="false">Mixture</button></span>
   </div>
   <div class="chips"></div>
   <div class="plot"><div class="playhead"></div></div>
-  <p class="cap">Lines: the F<sub>0</sub> the transcriber predicts for each separated voice. Click a line to solo that voice from there; use the voice buttons to mute or unmute voices.</p>
   <details><summary>Per-voice files</summary>
   <table class="voices"><thead><tr><th></th><th>SI-SDR</th><th>Reference</th><th>VESPA</th></tr></thead><tbody><tr><td class="vl">Soprano</td><td class="db">9.1 dB</td><td><audio preload="none" controls src="audio/esmuc_dg_se_short2_sa/ref_v1.mp3"></audio></td><td><audio preload="none" controls src="audio/esmuc_dg_se_short2_sa/vespa_v1.mp3"></audio></td></tr><tr><td class="vl">Alto</td><td class="db">9.5 dB</td><td><audio preload="none" controls src="audio/esmuc_dg_se_short2_sa/ref_v2.mp3"></audio></td><td><audio preload="none" controls src="audio/esmuc_dg_se_short2_sa/vespa_v2.mp3"></audio></td></tr></tbody></table></details>
 </article>
 <article class="card" data-id="esmuc_sc2_ft_take1_stb" data-v="3">
   <div class="card-h"><h3>ESMUC &mdash; Seele Christi, part 2 (take 1)</h3>
     <span class="badge mid">3 voices &middot; 6.0 dB</span></div>
-  <p class="clip">0&ndash;12 s of the recording</p>
   <div class="mixer">
     <button type="button" class="play" aria-label="Play">&#9654; Play</button>
     <span class="src" role="group" aria-label="Source"><button type="button" data-src="vespa" aria-pressed="true">VESPA</button><button type="button" data-src="tfgridnet" aria-pressed="false">TF-GridNet</button><button type="button" data-src="blind" aria-pressed="false">VESPA w/o pitch</button><button type="button" data-src="acs" aria-pressed="false">ACappellaSet HTDemucs</button><button type="button" data-src="sepformer" aria-pressed="false">SepFormer</button><button type="button" data-src="convtasnet" aria-pressed="false">Conv-TasNet</button><button type="button" data-src="ref" aria-pressed="false">Reference</button><button type="button" data-src="mix" aria-pressed="false">Mixture</button></span>
   </div>
   <div class="chips"></div>
   <div class="plot"><div class="playhead"></div></div>
-  <p class="cap">Lines: the F<sub>0</sub> the transcriber predicts for each separated voice. Click a line to solo that voice from there; use the voice buttons to mute or unmute voices.</p>
   <details><summary>Per-voice files</summary>
   <table class="voices"><thead><tr><th></th><th>SI-SDR</th><th>Reference</th><th>VESPA</th></tr></thead><tbody><tr><td class="vl">Soprano</td><td class="db">5.8 dB</td><td><audio preload="none" controls src="audio/esmuc_sc2_ft_take1_stb/ref_v1.mp3"></audio></td><td><audio preload="none" controls src="audio/esmuc_sc2_ft_take1_stb/vespa_v1.mp3"></audio></td></tr><tr><td class="vl">Tenor</td><td class="db">5.6 dB</td><td><audio preload="none" controls src="audio/esmuc_sc2_ft_take1_stb/ref_v2.mp3"></audio></td><td><audio preload="none" controls src="audio/esmuc_sc2_ft_take1_stb/vespa_v2.mp3"></audio></td></tr><tr><td class="vl">Bass</td><td class="db">6.7 dB</td><td><audio preload="none" controls src="audio/esmuc_sc2_ft_take1_stb/ref_v3.mp3"></audio></td><td><audio preload="none" controls src="audio/esmuc_sc2_ft_take1_stb/vespa_v3.mp3"></audio></td></tr></tbody></table></details>
 </article></div>
@@ -209,28 +200,24 @@ footer{max-width:1100px;margin:40px auto 0;padding:24px 16px 60px;color:var(--mu
 <article class="card" data-id="dcs_tp_quarteta_take01_st" data-v="2">
   <div class="card-h"><h3>Dagstuhl ChoirSet &mdash; Quartet A, take 1</h3>
     <span class="badge hi">2 voices &middot; 13.5 dB</span></div>
-  <p class="clip">1&ndash;13 s of the recording</p>
   <div class="mixer">
     <button type="button" class="play" aria-label="Play">&#9654; Play</button>
     <span class="src" role="group" aria-label="Source"><button type="button" data-src="vespa" aria-pressed="true">VESPA</button><button type="button" data-src="tfgridnet" aria-pressed="false">TF-GridNet</button><button type="button" data-src="blind" aria-pressed="false">VESPA w/o pitch</button><button type="button" data-src="acs" aria-pressed="false">ACappellaSet HTDemucs</button><button type="button" data-src="sepformer" aria-pressed="false">SepFormer</button><button type="button" data-src="convtasnet" aria-pressed="false">Conv-TasNet</button><button type="button" data-src="ref" aria-pressed="false">Reference</button><button type="button" data-src="mix" aria-pressed="false">Mixture</button></span>
   </div>
   <div class="chips"></div>
   <div class="plot"><div class="playhead"></div></div>
-  <p class="cap">Lines: the F<sub>0</sub> the transcriber predicts for each separated voice. Click a line to solo that voice from there; use the voice buttons to mute or unmute voices.</p>
   <details><summary>Per-voice files</summary>
   <table class="voices"><thead><tr><th></th><th>SI-SDR</th><th>Reference</th><th>VESPA</th></tr></thead><tbody><tr><td class="vl">Soprano</td><td class="db">13.5 dB</td><td><audio preload="none" controls src="audio/dcs_tp_quarteta_take01_st/ref_v1.mp3"></audio></td><td><audio preload="none" controls src="audio/dcs_tp_quarteta_take01_st/vespa_v1.mp3"></audio></td></tr><tr><td class="vl">Tenor</td><td class="db">13.5 dB</td><td><audio preload="none" controls src="audio/dcs_tp_quarteta_take01_st/ref_v2.mp3"></audio></td><td><audio preload="none" controls src="audio/dcs_tp_quarteta_take01_st/vespa_v2.mp3"></audio></td></tr></tbody></table></details>
 </article>
 <article class="card" data-id="dcs_tp_quarteta_take02_sat" data-v="3">
   <div class="card-h"><h3>Dagstuhl ChoirSet &mdash; Quartet A, take 2</h3>
     <span class="badge hi">3 voices &middot; 9.5 dB</span></div>
-  <p class="clip">3&ndash;15 s of the recording</p>
   <div class="mixer">
     <button type="button" class="play" aria-label="Play">&#9654; Play</button>
     <span class="src" role="group" aria-label="Source"><button type="button" data-src="vespa" aria-pressed="true">VESPA</button><button type="button" data-src="tfgridnet" aria-pressed="false">TF-GridNet</button><button type="button" data-src="blind" aria-pressed="false">VESPA w/o pitch</button><button type="button" data-src="acs" aria-pressed="false">ACappellaSet HTDemucs</button><button type="button" data-src="sepformer" aria-pressed="false">SepFormer</button><button type="button" data-src="convtasnet" aria-pressed="false">Conv-TasNet</button><button type="button" data-src="ref" aria-pressed="false">Reference</button><button type="button" data-src="mix" aria-pressed="false">Mixture</button></span>
   </div>
   <div class="chips"></div>
   <div class="plot"><div class="playhead"></div></div>
-  <p class="cap">Lines: the F<sub>0</sub> the transcriber predicts for each separated voice. Click a line to solo that voice from there; use the voice buttons to mute or unmute voices.</p>
   <details><summary>Per-voice files</summary>
   <table class="voices"><thead><tr><th></th><th>SI-SDR</th><th>Reference</th><th>VESPA</th></tr></thead><tbody><tr><td class="vl">Soprano</td><td class="db">7.6 dB</td><td><audio preload="none" controls src="audio/dcs_tp_quarteta_take02_sat/ref_v1.mp3"></audio></td><td><audio preload="none" controls src="audio/dcs_tp_quarteta_take02_sat/vespa_v1.mp3"></audio></td></tr><tr><td class="vl">Alto</td><td class="db">10.1 dB</td><td><audio preload="none" controls src="audio/dcs_tp_quarteta_take02_sat/ref_v2.mp3"></audio></td><td><audio preload="none" controls src="audio/dcs_tp_quarteta_take02_sat/vespa_v2.mp3"></audio></td></tr><tr><td class="vl">Tenor</td><td class="db">10.8 dB</td><td><audio preload="none" controls src="audio/dcs_tp_quarteta_take02_sat/ref_v3.mp3"></audio></td><td><audio preload="none" controls src="audio/dcs_tp_quarteta_take02_sat/vespa_v3.mp3"></audio></td></tr></tbody></table></details>
 </article></div>
@@ -241,28 +228,24 @@ footer{max-width:1100px;margin:40px auto 0;padding:24px 16px 60px;color:var(--mu
 <article class="card" data-id="cantoria_ejb1_b_s" data-v="2">
   <div class="card-h"><h3>Cantoria &mdash; EJB1</h3>
     <span class="badge hi">2 voices &middot; 24.8 dB</span></div>
-  <p class="clip">9&ndash;21 s of the recording</p>
   <div class="mixer">
     <button type="button" class="play" aria-label="Play">&#9654; Play</button>
     <span class="src" role="group" aria-label="Source"><button type="button" data-src="vespa" aria-pressed="true">VESPA</button><button type="button" data-src="tfgridnet" aria-pressed="false">TF-GridNet</button><button type="button" data-src="blind" aria-pressed="false">VESPA w/o pitch</button><button type="button" data-src="acs" aria-pressed="false">ACappellaSet HTDemucs</button><button type="button" data-src="sepformer" aria-pressed="false">SepFormer</button><button type="button" data-src="convtasnet" aria-pressed="false">Conv-TasNet</button><button type="button" data-src="ref" aria-pressed="false">Reference</button><button type="button" data-src="mix" aria-pressed="false">Mixture</button></span>
   </div>
   <div class="chips"></div>
   <div class="plot"><div class="playhead"></div></div>
-  <p class="cap">Lines: the F<sub>0</sub> the transcriber predicts for each separated voice. Click a line to solo that voice from there; use the voice buttons to mute or unmute voices.</p>
   <details><summary>Per-voice files</summary>
   <table class="voices"><thead><tr><th></th><th>SI-SDR</th><th>Reference</th><th>VESPA</th></tr></thead><tbody><tr><td class="vl">Bass</td><td class="db">23.8 dB</td><td><audio preload="none" controls src="audio/cantoria_ejb1_b_s/ref_v1.mp3"></audio></td><td><audio preload="none" controls src="audio/cantoria_ejb1_b_s/vespa_v1.mp3"></audio></td></tr><tr><td class="vl">Soprano</td><td class="db">25.9 dB</td><td><audio preload="none" controls src="audio/cantoria_ejb1_b_s/ref_v2.mp3"></audio></td><td><audio preload="none" controls src="audio/cantoria_ejb1_b_s/vespa_v2.mp3"></audio></td></tr></tbody></table></details>
 </article>
 <article class="card" data-id="cantoria_rrc_a_b_s" data-v="3">
   <div class="card-h"><h3>Cantoria &mdash; RRC</h3>
     <span class="badge hi">3 voices &middot; 10.9 dB</span></div>
-  <p class="clip">1&ndash;13 s of the recording</p>
   <div class="mixer">
     <button type="button" class="play" aria-label="Play">&#9654; Play</button>
     <span class="src" role="group" aria-label="Source"><button type="button" data-src="vespa" aria-pressed="true">VESPA</button><button type="button" data-src="tfgridnet" aria-pressed="false">TF-GridNet</button><button type="button" data-src="blind" aria-pressed="false">VESPA w/o pitch</button><button type="button" data-src="acs" aria-pressed="false">ACappellaSet HTDemucs</button><button type="button" data-src="sepformer" aria-pressed="false">SepFormer</button><button type="button" data-src="convtasnet" aria-pressed="false">Conv-TasNet</button><button type="button" data-src="ref" aria-pressed="false">Reference</button><button type="button" data-src="mix" aria-pressed="false">Mixture</button></span>
   </div>
   <div class="chips"></div>
   <div class="plot"><div class="playhead"></div></div>
-  <p class="cap">Lines: the F<sub>0</sub> the transcriber predicts for each separated voice. Click a line to solo that voice from there; use the voice buttons to mute or unmute voices.</p>
   <details><summary>Per-voice files</summary>
   <table class="voices"><thead><tr><th></th><th>SI-SDR</th><th>Reference</th><th>VESPA</th></tr></thead><tbody><tr><td class="vl">Alto</td><td class="db">7.9 dB</td><td><audio preload="none" controls src="audio/cantoria_rrc_a_b_s/ref_v1.mp3"></audio></td><td><audio preload="none" controls src="audio/cantoria_rrc_a_b_s/vespa_v1.mp3"></audio></td></tr><tr><td class="vl">Bass</td><td class="db">12.0 dB</td><td><audio preload="none" controls src="audio/cantoria_rrc_a_b_s/ref_v2.mp3"></audio></td><td><audio preload="none" controls src="audio/cantoria_rrc_a_b_s/vespa_v2.mp3"></audio></td></tr><tr><td class="vl">Soprano</td><td class="db">12.9 dB</td><td><audio preload="none" controls src="audio/cantoria_rrc_a_b_s/ref_v3.mp3"></audio></td><td><audio preload="none" controls src="audio/cantoria_rrc_a_b_s/vespa_v3.mp3"></audio></td></tr></tbody></table></details>
 </article></div>
@@ -272,47 +255,42 @@ footer{max-width:1100px;margin:40px auto 0;padding:24px 16px 60px;color:var(--mu
 <section id="real">
   <h2>Real recordings</h2>
   <p class="prose">The released model applied to room-microphone recordings, with reverberation and no isolated stems
-  involved: <code>VESPA.from_pretrained()</code> as in the usage example below. There are no references, so no scores are given.</p>
+  involved: <code>VESPA.from_pretrained()</code> as in the usage example below. There are no references, so no scores are given.
+  Voices are ordered from highest to lowest; the plot and buttons work as above.</p>
   <div class="grid">
 <article class="card" data-id="dcs_quartet_a_room" data-v="4">
   <div class="card-h"><h3>Dagstuhl ChoirSet &mdash; Quartet A, room microphone</h3>
     <span class="badge hi">4 voices found</span></div>
-  <p class="clip">30&ndash;45 s of the recording &middot; voices ordered from highest to lowest</p>
   <div class="mixer">
     <button type="button" class="play" aria-label="Play">&#9654; Play</button>
     <span class="src" role="group" aria-label="Source"><button type="button" data-src="vespa" aria-pressed="true">VESPA</button><button type="button" data-src="mix" aria-pressed="false">Recording</button></span>
   </div>
   <div class="chips"></div>
   <div class="plot"><div class="playhead"></div></div>
-  <p class="cap">Lines: the F<sub>0</sub> the transcriber predicts for each separated voice. Click a line to solo that voice from there.</p>
   <details><summary>Per-voice files</summary>
   <table class="voices"><tbody><tr><td class="vl">Voice 1</td><td><audio preload="none" controls src="audio/dcs_quartet_a_room/vespa_v1.mp3"></audio></td></tr><tr><td class="vl">Voice 2</td><td><audio preload="none" controls src="audio/dcs_quartet_a_room/vespa_v2.mp3"></audio></td></tr><tr><td class="vl">Voice 3</td><td><audio preload="none" controls src="audio/dcs_quartet_a_room/vespa_v3.mp3"></audio></td></tr><tr><td class="vl">Voice 4</td><td><audio preload="none" controls src="audio/dcs_quartet_a_room/vespa_v4.mp3"></audio></td></tr></tbody></table></details>
 </article>
 <article class="card" data-id="dcs_quartet_b_room" data-v="4">
   <div class="card-h"><h3>Dagstuhl ChoirSet &mdash; Quartet B, room microphone with reverb</h3>
     <span class="badge hi">4 voices found</span></div>
-  <p class="clip">30&ndash;45 s of the recording &middot; voices ordered from highest to lowest</p>
   <div class="mixer">
     <button type="button" class="play" aria-label="Play">&#9654; Play</button>
     <span class="src" role="group" aria-label="Source"><button type="button" data-src="vespa" aria-pressed="true">VESPA</button><button type="button" data-src="mix" aria-pressed="false">Recording</button></span>
   </div>
   <div class="chips"></div>
   <div class="plot"><div class="playhead"></div></div>
-  <p class="cap">Lines: the F<sub>0</sub> the transcriber predicts for each separated voice. Click a line to solo that voice from there.</p>
   <details><summary>Per-voice files</summary>
   <table class="voices"><tbody><tr><td class="vl">Voice 1</td><td><audio preload="none" controls src="audio/dcs_quartet_b_room/vespa_v1.mp3"></audio></td></tr><tr><td class="vl">Voice 2</td><td><audio preload="none" controls src="audio/dcs_quartet_b_room/vespa_v2.mp3"></audio></td></tr><tr><td class="vl">Voice 3</td><td><audio preload="none" controls src="audio/dcs_quartet_b_room/vespa_v3.mp3"></audio></td></tr><tr><td class="vl">Voice 4</td><td><audio preload="none" controls src="audio/dcs_quartet_b_room/vespa_v4.mp3"></audio></td></tr></tbody></table></details>
 </article>
 <article class="card" data-id="esmuc_der_greis_room" data-v="4">
   <div class="card-h"><h3>ESMUC Choir &mdash; Der Greis, full choir, ORTF room pair</h3>
     <span class="badge hi">4 voices found</span></div>
-  <p class="clip">40&ndash;55 s of the recording &middot; voices ordered from highest to lowest</p>
   <div class="mixer">
     <button type="button" class="play" aria-label="Play">&#9654; Play</button>
     <span class="src" role="group" aria-label="Source"><button type="button" data-src="vespa" aria-pressed="true">VESPA</button><button type="button" data-src="mix" aria-pressed="false">Recording</button></span>
   </div>
   <div class="chips"></div>
   <div class="plot"><div class="playhead"></div></div>
-  <p class="cap">Lines: the F<sub>0</sub> the transcriber predicts for each separated voice. Click a line to solo that voice from there.</p>
   <details><summary>Per-voice files</summary>
   <table class="voices"><tbody><tr><td class="vl">Voice 1</td><td><audio preload="none" controls src="audio/esmuc_der_greis_room/vespa_v1.mp3"></audio></td></tr><tr><td class="vl">Voice 2</td><td><audio preload="none" controls src="audio/esmuc_der_greis_room/vespa_v2.mp3"></audio></td></tr><tr><td class="vl">Voice 3</td><td><audio preload="none" controls src="audio/esmuc_der_greis_room/vespa_v3.mp3"></audio></td></tr><tr><td class="vl">Voice 4</td><td><audio preload="none" controls src="audio/esmuc_der_greis_room/vespa_v4.mp3"></audio></td></tr></tbody></table></details>
 </article>
