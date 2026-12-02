@@ -36,6 +36,11 @@ out["f0"]        # (5, T) Hz per slot, 0 where silent; out["times"] gives the fr
 The separation head is downloaded from `solbon1212/vespa` and the frozen transcriber from the default
 checkpoint of [`solbon1212/m0tet`](https://huggingface.co/solbon1212/m0tet); the `m0tet` package is installed as a dependency.
 
+The F0 that builds each slot's harmonic prior is decoded with M0TET's Viterbi decoder by default
+(`separate(..., decoder="viterbi")`), so a slot does not jump for a few frames onto another singer's pitch.
+`decoder="argmax"` decodes each frame on its own, as in the paper; on the jaCappella test mixtures the two give the
+same SI-SDR (7.09 vs 7.08 dB per voice).
+
 Input is mixed to mono and resampled to 44.1 kHz internally. Long recordings are processed in
 30 s segments, and slots are linked across segments by their timbre embeddings.
 

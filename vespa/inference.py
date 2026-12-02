@@ -20,7 +20,10 @@ from scipy.optimize import linear_sum_assignment
 
 from .frontend import PiecewiseCQHarmonicSTFT
 from m0tet.network import ConformerVoiceMPE
-from .separation import SepMaskHead, apply_masks, harmonic_prior, predicted_f0_hz
+from m0tet.decode import viterbi_bins
+from m0tet.network import NUM_BINS
+
+from .separation import BIN_FREQS, SepMaskHead, apply_masks, harmonic_prior, predicted_f0_hz
 
 DEFAULT_REPO = "solbon1212/vespa"        # separation head
 TRANSCRIBER_REPO = "solbon1212/m0tet"     # frozen transcriber: the M0TET PQ-STFT checkpoint (repo root)
@@ -57,6 +60,7 @@ class VESPA(nn.Module):
         self.head.load_state_dict(head_sd)
         self.register_buffer("win", torch.hann_window(self.n_fft), persistent=False)
         self.register_buffer("freqs", torch.linspace(0, self.sr / 2, self.n_fft // 2 + 1), persistent=False)
+        self.decoder = "viterbi"   # F0 decoder for the prior: "viterbi" (default) or "argmax" (the paper's numbers)
         self.eval().requires_grad_(False)
 
     @classmethod
@@ -88,12 +92,19 @@ class VESPA(nn.Module):
         return next(self.head.parameters()).device
 
     @torch.no_grad()
-    def segment(self, x: torch.Tensor) -> Dict[str, torch.Tensor]:
+    def segment(self, x: torch.Tensor, decoder: Optional[str] = None) -> Dict[str, torch.Tensor]:
         """One segment of 44.1 kHz audio (L,) -> sources (V, L), f0 (V, T) Hz, voicing (T, V), timbre (T, V, D)."""
         x = x.to(self.device)
         o = self.transcriber(self.feat(x[None]), return_encoded=True)
         voicing = o["voicing_logits"].sigmoid()
-        f0 = predicted_f0_hz(o["pitch_logits"].softmax(-1), voicing)            # (1, V, T)
+        if (decoder or self.decoder) == "viterbi":                            # one smooth path per slot
+            pl = o["pitch_logits"][0]                                         # (T, V, K+1)
+            voiced = (voicing[0] > 0.5) & (pl.argmax(-1) != NUM_BINS)
+            path = viterbi_bins(pl.transpose(0, 1), voiced.t(), NUM_BINS)     # (V, T)
+            hz = torch.as_tensor(BIN_FREQS, dtype=torch.float32, device=pl.device)[path.clamp(max=NUM_BINS - 1)]
+            f0 = torch.where(voiced.t(), hz, torch.zeros_like(hz))[None]      # (1, V, T)
+        else:
+            f0 = predicted_f0_hz(o["pitch_logits"].softmax(-1), voicing)        # per-frame argmax, as in the paper
         X = torch.stft(x, self.n_fft, self.hop, window=self.win, center=True, return_complex=True)
         T = min(o["encoded"].shape[1], X.shape[1], f0.shape[2])
         masks = self.head(o["encoded"][:, :T], harmonic_prior(f0[..., :T], self.freqs))
@@ -102,9 +113,12 @@ class VESPA(nn.Module):
 
     @torch.no_grad()
     def separate(self, audio: Union[np.ndarray, torch.Tensor], sr: int, segment_sec: float = 30.0,
-                 min_active_frac: float = 0.02) -> Dict[str, np.ndarray]:
+                 min_active_frac: float = 0.02, decoder: Optional[str] = None) -> Dict[str, np.ndarray]:
         """Returns sources (V, L) at the input rate, f0 (V, T) Hz with 0 = silent, times (T,), and
         active (V,) — slots voiced for at least `min_active_frac` of the frames. Inactive slots are near-silent."""
+        decoder = decoder or self.decoder
+        if decoder not in ("viterbi", "argmax"):
+            raise ValueError("decoder must be 'viterbi' or 'argmax'")
         x = torch.as_tensor(audio, dtype=torch.float32)
         if x.ndim == 2:                                          # (L, C) as returned by soundfile
             x = x.mean(1) if x.shape[1] < x.shape[0] else x.mean(0)
@@ -112,7 +126,7 @@ class VESPA(nn.Module):
         if sr != self.sr:
             x = AF.resample(x, sr, self.sr)
         span = max(1, round(segment_sec * self.sr / self.hop)) * self.hop
-        outs: List[Dict[str, torch.Tensor]] = [self.segment(x[s: s + span]) for s in range(0, max(1, x.shape[0]), span)]
+        outs: List[Dict[str, torch.Tensor]] = [self.segment(x[s: s + span], decoder) for s in range(0, max(1, x.shape[0]), span)]
 
         prev = None
         for i, o in enumerate(outs):                             # link slots across segments by timbre
