@@ -54,8 +54,9 @@ SI-SDR (dB) on the jaCappella test songs (melodic parts, 2–5 voices), by numbe
 
 ## License
 
-Code and weights are released under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) (non-commercial
-use only), as the training data include corpora restricted to non-commercial use (e.g., jaCappella).
+The code is released under the [MIT License](LICENSE). The model weights on the Hugging Face Hub
+([`solbon1212/vespa`](https://huggingface.co/solbon1212/vespa)) are released under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)
+(non-commercial use only), as the training data include corpora restricted to non-commercial use (e.g., jaCappella).
 
 ## Citation
 
