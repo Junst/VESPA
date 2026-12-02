@@ -32,7 +32,7 @@ nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px soli
 nav div{max-width:1100px;margin:0 auto;display:flex;gap:4px;justify-content:center;align-items:center;flex-wrap:wrap;padding:10px 16px}
 nav a{text-decoration:none;color:var(--mut);font-weight:600;font-size:14px;padding:6px 12px;border-radius:8px}
 nav a:hover{background:var(--soft);color:var(--fg)}
-.dsel{display:flex;gap:4px;flex-wrap:wrap;margin-left:12px;padding-left:12px;border-left:1.5px solid var(--line)}
+.dsel{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}
 .dsel button,.src button{font-weight:600;font-size:14px;line-height:1;font-family:inherit;padding:6px 12px;border-radius:8px;border:1.5px solid var(--mut);background:var(--card);color:var(--fg);cursor:pointer}
 .dsel button[aria-pressed="true"],.src button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
 .dset[hidden]{display:none}
@@ -103,16 +103,17 @@ footer{max-width:1100px;margin:40px auto 0;padding:24px 16px 60px;color:var(--mu
   <p class="affil"><sup>1</sup>University of Michigan &nbsp; <sup>2</sup>Yonsei University &nbsp; <sup>3</sup>Deezer &nbsp; <sup>4</sup>University of Oxford &nbsp; <sup>5</sup>Seoul National University &nbsp; <sup>6</sup><a href="https://maap-lab.github.io/">MAAP</a></p>
   <p class="venue">AAAI 2027</p>
   <div class="links">
-    <a class="primary" href="#demos">Audio demos</a>
+    <a href="#demos">Audio demos</a>
     <a href="https://github.com/Junst/VESPA">Code</a>
     <a href="https://huggingface.co/solbon1212/vespa"><span aria-hidden="true">&#129303;</span> Hugging Face</a>
     <a href="https://junst.github.io/M0TET/">M0TET (transcriber)</a>
   </div>
 </header>
-<nav><div><a href="#demos">Demos</a><a href="#method">Method</a><a href="#results">Results</a><a href="#usage">Usage</a><span class="dsel" id="dsel"><button type="button" data-set="jac" aria-pressed="true">jaCappella</button><button type="button" data-set="esmuc" aria-pressed="false">ESMUC</button><button type="button" data-set="dcs" aria-pressed="false">Dagstuhl</button><button type="button" data-set="cant" aria-pressed="false">Cantoria</button></span></div></nav>
+<nav><div><a href="#demos">Demos</a><a href="#method">Method</a><a href="#results">Results</a><a href="#usage">Usage</a></div></nav>
 
 <section id="demos">
   <h2>Audio demos</h2>
+  <div class="dsel" id="dsel" role="tablist" aria-label="Dataset"><button type="button" data-set="jac" aria-pressed="true">jaCappella</button><button type="button" data-set="esmuc" aria-pressed="false">ESMUC</button><button type="button" data-set="dcs" aria-pressed="false">Dagstuhl</button><button type="button" data-set="cant" aria-pressed="false">Cantoria</button></div>
   <p class="prose secnote">Lines: the F<sub>0</sub> the transcriber predicts for each separated voice. Click a line to solo that voice from there;
   use the voice buttons to mute or unmute voices.</p>
   <div class="dset" data-set="jac">
