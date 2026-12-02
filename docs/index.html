@@ -259,14 +259,6 @@ footer{max-width:1100px;margin:40px auto 0;padding:24px 16px 60px;color:var(--mu
   (<a href="https://junst.github.io/M0TET/">M0TET</a>) assigns each singer to one of five slots and predicts that singer's
   F<sub>0</sub>, voicing and timbre embedding. VESPA turns each slot's F<sub>0</sub> into a harmonic comb and refines it
   with a 3.6M-parameter mask head on the mixture STFT.</p>
-  <div class="arch">
-    <div class="blk"><b>Mixture</b><span>a cappella recording, any number of singers up to five</span></div><div class="arr">&rarr;</div>
-    <div class="blk"><b>Frozen transcriber</b><span>per-slot F<sub>0</sub>, voicing and timbre; no voice-role labels</span></div><div class="arr">&rarr;</div>
-    <div class="blk"><b>Harmonic prior</b><span>a comb at the harmonics of each slot's F<sub>0</sub></span></div><div class="arr">&rarr;</div>
-    <div class="blk out"><b>Mask head</b><span>per-slot STFT mask &rarr; one waveform per singer</span></div>
-  </div>
-  <p>Because the slots come from the transcriber, the number of singers does not need to be given: slots the
-  transcriber leaves silent produce no output. Each separated voice comes with its pitch track, activity and a timbre embedding.</p>
 </div>
   <figure><img src="images/vespa_architecture.png" alt="VESPA architecture: the frozen transcriber produces per-slot F0, which forms a harmonic prior for the mask head.">
     <figcaption>VESPA pipeline. Only the mask head is trained.</figcaption></figure>
