@@ -367,7 +367,7 @@ function Player(card, D){
   function kill(){const now=ctx?ctx.currentTime:0;nodes.forEach(n=>{try{n.gn.gain.cancelScheduledValues(now);n.gn.gain.setValueAtTime(n.gn.gain.value,now);n.gn.gain.linearRampToValueAtTime(0,now+0.015);n.s.stop(now+0.02)}catch(e){}});nodes=[];cancelAnimationFrame(raf);}
   function stop(){if(!playing)return;off=pos();kill();playing=false;plot.classList.remove('playing');btn.innerHTML='&#9654; Play';}
   async function play(at){
-    if(current&&current!==api)current.stop(); document.querySelectorAll('audio').forEach(a=>a.pause());
+    if(current&&current!==api){current.stop();current.release();} document.querySelectorAll('audio').forEach(a=>a.pause());
     current=api; await load(src); if(ctx.state==='suspended')await ctx.resume(); kill(); startNodes(at==null?(off>=dur-0.05?0:off):at);}
   btn.addEventListener('click',()=>playing?stop():play());
   srcBtns.forEach(b=>b.addEventListener('click',async()=>{src=b.dataset.src;srcBtns.forEach(x=>x.setAttribute('aria-pressed',x===b));style();
@@ -386,7 +386,7 @@ function Player(card, D){
   });
   card.querySelectorAll('audio').forEach(a=>a.addEventListener('play',()=>{if(current)current.stop();document.querySelectorAll('audio').forEach(o=>{if(o!==a)o.pause()})}));
   style();
-  const api={stop};
+  const api={stop,release:()=>{for(const k in bufs)delete bufs[k]}};   // free decoded audio of cards no longer playing
   return api;
 }
 fetch('data.json').then(r=>r.json()).then(J=>document.querySelectorAll('.card').forEach(c=>{if(J[c.dataset.id])Player(c,J[c.dataset.id])}));
