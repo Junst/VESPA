@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vespa-sep"
+version = "0.1.0"
+description = "VESPA: voice-flexible ensemble separation via pitch-informed analysis"
+requires-python = ">=3.9"
+dependencies = ["torch>=2.1", "torchaudio>=2.1", "numpy", "scipy", "pyyaml", "safetensors", "huggingface_hub", "soundfile"]
+
+[tool.setuptools]
+packages = ["vespa"]

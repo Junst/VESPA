@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VESPA</title>
+<script>(function(){var t="light";try{t=localStorage.getItem("vespa-theme")||"light"}catch(e){}document.documentElement.setAttribute("data-theme",t)})();</script>
+<meta name="description" content="VESPA: voice-flexible ensemble separation via pitch-informed analysis. Separates an a cappella recording into one waveform per singer.">
+<style>
+:root{--bg:#fbfbfd;--card:#fff;--fg:#1b1d23;--mut:#5f6573;--line:#e3e5ea;--acc:#3b5bdb;--soft:#eef1fb;
+  --hi-bg:#e3f5ea;--hi:#187a3e;--mid-bg:#fbf1d9;--mid:#8a6100;--lo-bg:#fbe6e3;--lo:#a83226;--plot:#fff;--grid:#e9ecef;--tick:#868e96}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111318;--card:#1a1d24;--fg:#e8eaf0;--mut:#9aa0ad;
+  --line:#2a2e38;--acc:#7c9cff;--soft:#1f2433;--hi-bg:#143322;--hi:#6fdc97;--mid-bg:#352d12;--mid:#e8cf6b;--lo-bg:#3a1c18;--lo:#f08e7e;--plot:#14171d;--grid:#262a33;--tick:#8b93a1}}
+:root[data-theme="dark"]{--bg:#111318;--card:#1a1d24;--fg:#e8eaf0;--mut:#9aa0ad;--line:#2a2e38;--acc:#7c9cff;--soft:#1f2433;
+  --hi-bg:#143322;--hi:#6fdc97;--mid-bg:#352d12;--mid:#e8cf6b;--lo-bg:#3a1c18;--lo:#f08e7e;--plot:#14171d;--grid:#262a33;--tick:#8b93a1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--acc)}
+header{position:relative;max-width:1100px;margin:0 auto;padding:56px 16px 18px;text-align:center}
+header h1{margin:0;font-size:44px;letter-spacing:.5px}
+header .sub{margin:8px auto 0;max-width:760px;font-size:19px;color:var(--mut)}
+.authors{margin:16px auto 0;max-width:820px;font-size:16px}
+.authors sup{color:var(--mut)}
+.affil{margin:4px auto 0;max-width:820px;font-size:14px;color:var(--mut)}
+.venue{margin:8px 0 0;font-weight:600}
+.links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.links a{text-decoration:none;padding:8px 16px;border-radius:999px;border:1.5px solid var(--mut);background:var(--card);color:var(--fg);font-weight:600;font-size:14px}
+.links a.primary{background:var(--acc);border-color:var(--fg);color:#fff}
+nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+nav div{max-width:1100px;margin:0 auto;display:flex;gap:4px;justify-content:center;align-items:center;flex-wrap:wrap;padding:10px 16px}
+nav a{text-decoration:none;color:var(--mut);font-weight:600;font-size:14px;padding:6px 12px;border-radius:8px}
+nav a:hover{background:var(--soft);color:var(--fg)}
+.dsel{display:flex;gap:4px;flex-wrap:wrap;margin-left:12px;padding-left:12px;border-left:1.5px solid var(--line)}
+.dsel button,.src button{font-weight:600;font-size:14px;line-height:1;font-family:inherit;padding:6px 12px;border-radius:8px;border:1.5px solid var(--mut);background:var(--card);color:var(--fg);cursor:pointer}
+.dsel button[aria-pressed="true"],.src button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.dset[hidden]{display:none}
+section{max-width:1100px;margin:0 auto;padding:40px 16px 8px}
+section h2{font-size:26px;margin:0 0 12px}
+.prose{max-width:780px}
+.lead{font-size:17px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:860px){.grid{grid-template-columns:1fr} header h1{font-size:34px} .dsel{margin-left:0;padding-left:0;border-left:0}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 10px;min-width:0}
+.card-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.card h3{margin:0;font-size:16px}
+.clip{margin:0 0 8px;color:var(--mut);font-size:12.5px}
+.badge{font-size:12px;padding:3px 9px;border-radius:999px;white-space:nowrap;font-weight:600}
+.badge.hi{background:var(--hi-bg);color:var(--hi)} .badge.mid{background:var(--mid-bg);color:var(--mid)} .badge.lo{background:var(--lo-bg);color:var(--lo)}
+.mixer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:4px 0 8px}
+.play{font-family:inherit;font-weight:700;font-size:14px;padding:7px 16px;border-radius:999px;border:1.5px solid var(--fg);background:var(--fg);color:var(--bg);cursor:pointer;min-width:92px}
+.src{display:flex;gap:4px}
+.src button{font-size:13px;padding:5px 10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.chips button{font-family:inherit;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;border:1.5px solid var(--c);background:var(--card);color:var(--fg);cursor:pointer;display:flex;align-items:center;gap:6px}
+.chips button i{width:10px;height:10px;border-radius:50%;background:var(--c);display:inline-block}
+.chips button[aria-pressed="true"]{background:var(--c);color:#fff}
+.chips button small{font-weight:500;opacity:.85}
+.chips[data-disabled="true"] button{opacity:.45;cursor:default}
+.plot{position:relative;border-radius:8px;overflow:hidden;background:var(--plot);border:1px solid var(--line)}
+.plot svg{display:block;width:100%;height:auto;cursor:pointer}
+.playhead{position:absolute;top:0;bottom:0;width:2px;background:#e03131;opacity:0;pointer-events:none}
+.plot.playing .playhead{opacity:.9}
+.cap{font-size:12px;color:var(--mut);margin:6px 2px 6px}
+details{margin:2px 0 4px}
+summary{cursor:pointer;color:var(--mut);font-size:13px;font-weight:600}
+table.voices{width:100%;border-collapse:collapse;margin-top:6px}
+table.voices th{font-size:12px;color:var(--mut);text-align:left;font-weight:600;padding:2px 4px}
+table.voices td{padding:2px 4px}
+td.vl{font-size:12.5px;color:var(--mut);white-space:nowrap}
+td.db{font-size:12.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+audio{width:100%;height:32px}
+h3.set{margin:28px 0 6px;font-size:19px}
+table.res{border-collapse:collapse;margin:8px 0 6px;font-variant-numeric:tabular-nums;width:100%}
+table.res th,table.res td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:center}
+table.res th:first-child,table.res td:first-child{text-align:left}
+table.res thead th{color:var(--mut);font-weight:600;font-size:14px}
+table.res tr.ours td{font-weight:700}
+.tbl{overflow-x:auto}
+.arch{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap;margin:18px 0}
+.blk{flex:1 1 150px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.blk b{display:block;margin-bottom:4px}
+.blk span{font-size:13.5px;color:var(--mut)}
+.blk.out{border-color:var(--acc)}
+.arr{align-self:center;color:var(--mut);font-size:20px}
+@media(max-width:860px){.arr{display:none}}
+figure{margin:16px 0 24px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+figure img{width:100%;border-radius:8px;background:#fff;display:block}
+figcaption{color:var(--mut);font-size:14px;margin-top:8px}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font-size:13.5px;line-height:1.5}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.theme{position:absolute;top:16px;right:16px;padding:7px 14px;border-radius:999px;border:1.5px solid var(--fg);background:var(--fg);color:var(--bg);box-shadow:0 1px 3px rgba(0,0,0,.25);font-family:inherit;font-weight:600;font-size:14px;line-height:1;cursor:pointer;min-height:36px}
+footer{max-width:1100px;margin:40px auto 0;padding:24px 16px 60px;color:var(--mut);font-size:13.5px;border-top:1px solid var(--line)}
+</style></head><body>
+<header>
+  <button class="theme" id="themeBtn" type="button" aria-label="Switch to dark mode">Dark mode</button>
+  <h1>VESPA</h1>
+  <p class="sub">Voice-flexible Ensemble Separation via Pitch-informed Analysis</p>
+  <p class="authors">Junyoung Koh<sup>1,2</sup>, Jungwoo Kim<sup>2</sup>, Thomas Sesmat<sup>3</sup>, Zeynel Tok<sup>4</sup>, Carl S. Kim<sup>5</sup></p>
+  <p class="affil"><sup>1</sup>University of Michigan &nbsp; <sup>2</sup>Yonsei University &nbsp; <sup>3</sup>Deezer &nbsp; <sup>4</sup>University of Oxford &nbsp; <sup>5</sup>Seoul National University</p>
+  <p class="venue">AAAI 2027</p>
+  <div class="links">
+    <a class="primary" href="#demos">Audio demos</a>
+    <a href="https://github.com/Junst/VESPA">Code</a>
+    <a href="https://huggingface.co/solbon1212/vespa">Model weights (Hugging Face)</a>
+    <a href="https://junst.github.io/M0TET/">M0TET (transcriber)</a>
+  </div>
+</header>
+<nav><div><a href="#demos">Demos</a><a href="#method">Method</a><a href="#results">Results</a><a href="#usage">Usage</a><span class="dsel" id="dsel"><button type="button" data-set="jac" aria-pressed="true">jaCappella</button><button type="button" data-set="esmuc" aria-pressed="false">ESMUC</button><button type="button" data-set="dcs" aria-pressed="false">Dagstuhl</button><button type="button" data-set="cant" aria-pressed="false">Cantoria</button></span></div></nav>
+
+<section id="demos">
+  <h2>Audio demos</h2>
+  <p class="prose">Each example is a mixture of isolated singer recordings, so the original voices are available as references.
+  Press play and switch between the separated voices, the reference voices and the input mixture without losing your place,
+  or mute voices to hear one part on its own. Songs marked <em>unseen</em> were not used to train any part of VESPA.</p>
+  <div class="dset" data-set="jac">
+  <h3 class="set">jaCappella official test songs (unseen)</h3>
+  <div class="grid">
+<article class="card" data-id="jac_hiraitahiraita_le_al" data-v="2">
+  <div class="card-h"><h3>jaCappella &mdash; Enka &ldquo;Hiraitahiraita&rdquo;</h3>
+    <span class="badge hi">2 voices &middot; 29.7 dB</span></div>
+  <p class="clip">0&ndash;12 s of the recording</p>
+  <div class="mixer">
+    <button type="button" class="play" aria-label="Play">&#9654; Play</button>
+    <span class="src" role="group" aria-label="Source"><button type="button" data-src="vespa" aria-pressed="true">VESPA</button><button type="button" data-src="ref" aria-pressed="false">Reference</button><button type="button" data-src="mix" aria-pressed="false">Mixture</button></span>
+  </div>
+  <div class="chips"></div>
+  <div class="plot"><div class="playhead"></div></div>
+  <p class="cap">Lines: the F<sub>0</sub> the transcriber predicts for each separated voice. Click a line to solo that voice from there; use the voice buttons to mute or unmute voices.</p>
+  <details><summary>Per-voice files</summary>
+  <table class="voices"><thead><tr><th></th><th>SI-SDR</th><th>Reference</th><th>VESPA</th></tr></thead><tbody><tr><td class="vl">Lead</td><td class="db">28.7 dB</td><td><audio preload="none" controls src="audio/jac_hiraitahiraita_le_al/ref_v1.mp3"></audio></td><td><audio preload="none" controls src="audio/jac_hiraitahiraita_le_al/vespa_v1.mp3"></audio></td></tr><tr><td class="vl">Alto</td><td class="db">30.7 dB</td><td><audio preload="none" controls src="audio/jac_hiraitahiraita_le_al/ref_v2.mp3"></audio></td><td><audio preload="none" controls src="audio/jac_hiraitahiraita_le_al/vespa_v2.mp3"></audio></td></tr></tbody></table></details>
+</article>
+<article class="card" data-id="jac_katatsumuri_so_ba" data-v="2">
+  <div class="card-h"><h3>jaCappella &mdash; Neutral &ldquo;Katatsumuri&rdquo;</h3>
+    <span class="badge hi">2 voices &middot; 29.2 dB</span></div>
+  <p class="clip">9&ndash;21 s of the recording</p>
+  <div class="mixer">
+    <button type="button" class="play" aria-label="Play">&#9654; Play</button>
+    <span class="src" role="group" aria-label="Source"><button type="button" data-src="vespa" aria-pressed="true">VESPA</button><button type="button" data-src="ref" aria-pressed="false">Reference</button><button type="button" data-src="mix" aria-pressed="false">Mixture</button></span>
+  </div>
+  <div class="chips"></div>
+  <div class="plot"><div class="playhead"></div></div>
+  <p class="cap">Lines: the F<sub>0</sub> the transcriber predicts for each separated voice. Click a line to solo that voice from there; use the voice buttons to mute or unmute voices.</p>
+  <details><summary>Per-voice files</summary>
+  <table class="voices"><thead><tr><th></th><th>SI-SDR</th><th>Reference</th><th>VESPA</th></tr></thead><tbody><tr><td class="vl">Soprano</td><td class="db">31.0 dB</td><td><audio preload="none" controls src="audio/jac_katatsumuri_so_ba/ref_v1.mp3"></audio></td><td><audio preload="none" controls src="audio/jac_katatsumuri_so_ba/vespa_v1.mp3"></audio></td></tr><tr><td class="vl">Bass</td><td class="db">27.4 dB</td><td><audio preload="none" controls src="audio/jac_katatsumuri_so_ba/ref_v2.mp3"></audio></td><td><audio preload="none" controls src="audio/jac_katatsumuri_so_ba/vespa_v2.mp3"></audio></td></tr></tbody></table></details>
+</article>
+<article class="card" data-id="jac_anomachikonomachi_so_al_ba" data-v="3">
+  <div class="card-h"><h3>jaCappella &mdash; Punk rock &ldquo;Anomachikonomachi&rdquo;</h3>
+    <span class="badge hi">3 voices &middot; 17.5 dB</span></div>
+  <p class="clip">0&ndash;12 s of the recording</p>
+  <div class="mixer">
+    <button type="button" class="play" aria-label="Play">&#9654; Play</button>
+    <span class="src" role="group" aria-label="Source"><button type="button" data-src="vespa" aria-pressed="true">VESPA</button><button type="button" data-src="ref" aria-pressed="false">Reference</button><button type="button" data-src="mix" aria-pressed="false">Mixture</button></span>
+  </div>
+  <div class="chips"></div>
+  <div class="plot"><div class="playhead"></div></div>
+  <p class="cap">Lines: the F<sub>0</sub> the transcriber predicts for each separated voice. Click a line to solo that voice from there; use the voice buttons to mute or unmute voices.</p>
+  <details><summary>Per-voice files</summary>
+  <table class="voices"><thead><tr><th></th><th>SI-SDR</th><th>Reference</th><th>VESPA</th></tr></thead><tbody><tr><td class="vl">Soprano</td><td class="db">17.0 dB</td><td><audio preload="none" controls src="audio/jac_anomachikonomachi_so_al_ba/ref_v1.mp3"></audio></td><td><audio preload="none" controls src="audio/jac_anomachikonomachi_so_al_ba/vespa_v1.mp3"></audio></td></tr><tr><td class="vl">Alto</td><td class="db">18.1 dB</td><td><audio preload="none" controls src="audio/jac_anomachikonomachi_so_al_ba/ref_v2.mp3"></audio></td><td><audio preload="none" controls src="audio/jac_anomachikonomachi_so_al_ba/vespa_v2.mp3"></audio></td></tr><tr><td class="vl">Bass</td><td class="db">17.3 dB</td><td><audio preload="none" controls src="audio/jac_anomachikonomachi_so_al_ba/ref_v3.mp3"></audio></td><td><audio preload="none" controls src="audio/jac_anomachikonomachi_so_al_ba/vespa_v3.mp3"></audio></td></tr></tbody></table></details>
+</article>
+<article class="card" data-id="jac_usagitokame_le_so_al_ba" data-v="4">
+  <div class="card-h"><h3>jaCappella &mdash; Reggae &ldquo;Usagitokame&rdquo;</h3>
+    <span class="badge hi">4 voices &middot; 11.3 dB</span></div>
+  <p class="clip">0&ndash;12 s of the recording</p>
+  <div class="mixer">
+    <button type="button" class="play" aria-label="Play">&#9654; Play</button>
+    <span class="src" role="group" aria-label="Source"><button type="button" data-src="vespa" aria-pressed="true">VESPA</button><button type="button" data-src="ref" aria-pressed="false">Reference</button><button type="button" data-src="mix" aria-pressed="false">Mixture</button></span>
+  </div>
+  <div class="chips"></div>
+  <div class="plot"><div class="playhead"></div></div>
+  <p class="cap">Lines: the F<sub>0</sub> the transcriber predicts for each separated voice. Click a line to solo that voice from there; use the voice buttons to mute or unmute voices.</p>
+  <details><summary>Per-voice files</summary>
+  <table class="voices"><thead><tr><th></th><th>SI-SDR</th><th>Reference</th><th>VESPA</th></tr></thead><tbody><tr><td class="vl">Lead</td><td class="db">0.0 dB</td><td><audio preload="none" controls src="audio/jac_usagitokame_le_so_al_ba/ref_v1.mp3"></audio></td><td><audio preload="none" controls src="audio/jac_usagitokame_le_so_al_ba/vespa_v1.mp3"></audio></td></tr><tr><td class="vl">Soprano</td><td class="db">20.2 dB</td><td><audio preload="none" controls src="audio/jac_usagitokame_le_so_al_ba/ref_v2.mp3"></audio></td><td><audio preload="none" controls src="audio/jac_usagitokame_le_so_al_ba/vespa_v2.mp3"></audio></td></tr><tr><td class="vl">Alto</td><td class="db">12.9 dB</td><td><audio preload="none" controls src="audio/jac_usagitokame_le_so_al_ba/ref_v3.mp3"></audio></td><td><audio preload="none" controls src="audio/jac_usagitokame_le_so_al_ba/vespa_v3.mp3"></audio></td></tr><tr><td class="vl">Bass</td><td class="db">12.1 dB</td><td><audio preload="none" controls src="audio/jac_usagitokame_le_so_al_ba/ref_v4.mp3"></audio></td><td><audio preload="none" controls src="audio/jac_usagitokame_le_so_al_ba/vespa_v4.mp3"></audio></td></tr></tbody></table></details>
+</article>
+<article class="card" data-id="jac_sunayama_so_al_te_ba" data-v="4">
+  <div class="card-h"><h3>jaCappella &mdash; EDM &ldquo;Sunayama&rdquo;</h3>
+    <span class="badge hi">4 voices &middot; 11.2 dB</span></div>
+  <p class="clip">5&ndash;17 s of the recording</p>
+  <div class="mixer">
+    <button type="button" class="play" aria-label="Play">&#9654; Play</button>
+    <span class="src" role="group" aria-label="Source"><button type="button" data-src="vespa" aria-pressed="true">VESPA</button><button type="button" data-src="ref" aria-pressed="false">Reference</button><button type="button" data-src="mix" aria-pressed="false">Mixture</button></span>
+  </div>
+  <div class="chips"></div>
+  <div class="plot"><div class="playhead"></div></div>
+  <p class="cap">Lines: the F<sub>0</sub> the transcriber predicts for each separated voice. Click a line to solo that voice from there; use the voice buttons to mute or unmute voices.</p>
+  <details><summary>Per-voice files</summary>
+  <table class="voices"><thead><tr><th></th><th>SI-SDR</th><th>Reference</th><th>VESPA</th></tr></thead><tbody><tr><td class="vl">Soprano</td><td class="db">13.1 dB</td><td><audio preload="none" controls src="audio/jac_sunayama_so_al_te_ba/ref_v1.mp3"></audio></td><td><audio preload="none" controls src="audio/jac_sunayama_so_al_te_ba/vespa_v1.mp3"></audio></td></tr><tr><td class="vl">Alto</td><td class="db">10.8 dB</td><td><audio preload="none" controls src="audio/jac_sunayama_so_al_te_ba/ref_v2.mp3"></audio></td><td><audio preload="none" controls src="audio/jac_sunayama_so_al_te_ba/vespa_v2.mp3"></audio></td></tr><tr><td class="vl">Tenor</td><td class="db">9.8 dB</td><td><audio preload="none" controls src="audio/jac_sunayama_so_al_te_ba/ref_v3.mp3"></audio></td><td><audio preload="none" controls src="audio/jac_sunayama_so_al_te_ba/vespa_v3.mp3"></audio></td></tr><tr><td class="vl">Bass</td><td class="db">10.9 dB</td><td><audio preload="none" controls src="audio/jac_sunayama_so_al_te_ba/ref_v4.mp3"></audio></td><td><audio preload="none" controls src="audio/jac_sunayama_so_al_te_ba/vespa_v4.mp3"></audio></td></tr></tbody></table></details>
+</article>
+<article class="card" data-id="jac_nakayoshikomichi_le_so_al_te_ba" data-v="5">
+  <div class="card-h"><h3>jaCappella &mdash; Ballad &ldquo;Nakayoshikomichi&rdquo;</h3>
+    <span class="badge mid">5 voices &middot; 4.7 dB</span></div>
+  <p class="clip">4&ndash;16 s of the recording</p>
+  <div class="mixer">
+    <button type="button" class="play" aria-label="Play">&#9654; Play</button>
+    <span class="src" role="group" aria-label="Source"><button type="button" data-src="vespa" aria-pressed="true">VESPA</button><button type="button" data-src="ref" aria-pressed="false">Reference</button><button type="button" data-src="mix" aria-pressed="false">Mixture</button></span>
+  </div>
+  <div class="chips"></div>
+  <div class="plot"><div class="playhead"></div></div>
+  <p class="cap">Lines: the F<sub>0</sub> the transcriber predicts for each separated voice. Click a line to solo that voice from there; use the voice buttons to mute or unmute voices.</p>
+  <details><summary>Per-voice files</summary>
+  <table class="voices"><thead><tr><th></th><th>SI-SDR</th><th>Reference</th><th>VESPA</th></tr></thead><tbody><tr><td class="vl">Lead</td><td class="db">12.9 dB</td><td><audio preload="none" controls src="audio/jac_nakayoshikomichi_le_so_al_te_ba/ref_v1.mp3"></audio></td><td><audio preload="none" controls src="audio/jac_nakayoshikomichi_le_so_al_te_ba/vespa_v1.mp3"></audio></td></tr><tr><td class="vl">Soprano</td><td class="db">0.8 dB</td><td><audio preload="none" controls src="audio/jac_nakayoshikomichi_le_so_al_te_ba/ref_v2.mp3"></audio></td><td><audio preload="none" controls src="audio/jac_nakayoshikomichi_le_so_al_te_ba/vespa_v2.mp3"></audio></td></tr><tr><td class="vl">Alto</td><td class="db">0.0 dB</td><td><audio preload="none" controls src="audio/jac_nakayoshikomichi_le_so_al_te_ba/ref_v3.mp3"></audio></td><td><audio preload="none" controls src="audio/jac_nakayoshikomichi_le_so_al_te_ba/vespa_v3.mp3"></audio></td></tr><tr><td class="vl">Tenor</td><td class="db">5.7 dB</td><td><audio preload="none" controls src="audio/jac_nakayoshikomichi_le_so_al_te_ba/ref_v4.mp3"></audio></td><td><audio preload="none" controls src="audio/jac_nakayoshikomichi_le_so_al_te_ba/vespa_v4.mp3"></audio></td></tr><tr><td class="vl">Bass</td><td class="db">4.1 dB</td><td><audio preload="none" controls src="audio/jac_nakayoshikomichi_le_so_al_te_ba/ref_v5.mp3"></audio></td><td><audio preload="none" controls src="audio/jac_nakayoshikomichi_le_so_al_te_ba/vespa_v5.mp3"></audio></td></tr></tbody></table></details>
+</article></div>
+  </div>
+  <div class="dset" data-set="esmuc" hidden>
+  <h3 class="set">ESMUC Choir Dataset (unseen)</h3>
+  <div class="grid">
+<article class="card" data-id="esmuc_sc3_ft_take1_sa" data-v="2">
+  <div class="card-h"><h3>ESMUC &mdash; Seele Christi, part 3 (take 1)</h3>
+    <span class="badge hi">2 voices &middot; 11.0 dB</span></div>
+  <p class="clip">9&ndash;21 s of the recording</p>
+  <div class="mixer">
+    <button type="button" class="play" aria-label="Play">&#9654; Play</button>
+    <span class="src" role="group" aria-label="Source"><button type="button" data-src="vespa" aria-pressed="true">VESPA</button><button type="button" data-src="ref" aria-pressed="false">Reference</button><button type="button" data-src="mix" aria-pressed="false">Mixture</button></span>
+  </div>
+  <div class="chips"></div>
+  <div class="plot"><div class="playhead"></div></div>
+  <p class="cap">Lines: the F<sub>0</sub> the transcriber predicts for each separated voice. Click a line to solo that voice from there; use the voice buttons to mute or unmute voices.</p>
+  <details><summary>Per-voice files</summary>
+  <table class="voices"><thead><tr><th></th><th>SI-SDR</th><th>Reference</th><th>VESPA</th></tr></thead><tbody><tr><td class="vl">Soprano</td><td class="db">17.6 dB</td><td><audio preload="none" controls src="audio/esmuc_sc3_ft_take1_sa/ref_v1.mp3"></audio></td><td><audio preload="none" controls src="audio/esmuc_sc3_ft_take1_sa/vespa_v1.mp3"></audio></td></tr><tr><td class="vl">Alto</td><td class="db">4.4 dB</td><td><audio preload="none" controls src="audio/esmuc_sc3_ft_take1_sa/ref_v2.mp3"></audio></td><td><audio preload="none" controls src="audio/esmuc_sc3_ft_take1_sa/vespa_v2.mp3"></audio></td></tr></tbody></table></details>
+</article>
+<article class="card" data-id="esmuc_sc1_ft_take2_stb" data-v="3">
+  <div class="card-h"><h3>ESMUC &mdash; Seele Christi, part 1 (take 2)</h3>
+    <span class="badge mid">3 voices &middot; 6.3 dB</span></div>
+  <p class="clip">5&ndash;17 s of the recording</p>
+  <div class="mixer">
+    <button type="button" class="play" aria-label="Play">&#9654; Play</button>
+    <span class="src" role="group" aria-label="Source"><button type="button" data-src="vespa" aria-pressed="true">VESPA</button><button type="button" data-src="ref" aria-pressed="false">Reference</button><button type="button" data-src="mix" aria-pressed="false">Mixture</button></span>
+  </div>
+  <div class="chips"></div>
+  <div class="plot"><div class="playhead"></div></div>
+  <p class="cap">Lines: the F<sub>0</sub> the transcriber predicts for each separated voice. Click a line to solo that voice from there; use the voice buttons to mute or unmute voices.</p>
+  <details><summary>Per-voice files</summary>
+  <table class="voices"><thead><tr><th></th><th>SI-SDR</th><th>Reference</th><th>VESPA</th></tr></thead><tbody><tr><td class="vl">Soprano</td><td class="db">10.8 dB</td><td><audio preload="none" controls src="audio/esmuc_sc1_ft_take2_stb/ref_v1.mp3"></audio></td><td><audio preload="none" controls src="audio/esmuc_sc1_ft_take2_stb/vespa_v1.mp3"></audio></td></tr><tr><td class="vl">Tenor</td><td class="db">3.7 dB</td><td><audio preload="none" controls src="audio/esmuc_sc1_ft_take2_stb/ref_v2.mp3"></audio></td><td><audio preload="none" controls src="audio/esmuc_sc1_ft_take2_stb/vespa_v2.mp3"></audio></td></tr><tr><td class="vl">Bass</td><td class="db">4.5 dB</td><td><audio preload="none" controls src="audio/esmuc_sc1_ft_take2_stb/ref_v3.mp3"></audio></td><td><audio preload="none" controls src="audio/esmuc_sc1_ft_take2_stb/vespa_v3.mp3"></audio></td></tr></tbody></table></details>
+</article>
+<article class="card" data-id="esmuc_sc2_ft_take1_satb" data-v="4">
+  <div class="card-h"><h3>ESMUC &mdash; Seele Christi, part 2 (take 1)</h3>
+    <span class="badge mid">4 voices &middot; 3.6 dB</span></div>
+  <p class="clip">4&ndash;16 s of the recording</p>
+  <div class="mixer">
+    <button type="button" class="play" aria-label="Play">&#9654; Play</button>
+    <span class="src" role="group" aria-label="Source"><button type="button" data-src="vespa" aria-pressed="true">VESPA</button><button type="button" data-src="ref" aria-pressed="false">Reference</button><button type="button" data-src="mix" aria-pressed="false">Mixture</button></span>
+  </div>
+  <div class="chips"></div>
+  <div class="plot"><div class="playhead"></div></div>
+  <p class="cap">Lines: the F<sub>0</sub> the transcriber predicts for each separated voice. Click a line to solo that voice from there; use the voice buttons to mute or unmute voices.</p>
+  <details><summary>Per-voice files</summary>
+  <table class="voices"><thead><tr><th></th><th>SI-SDR</th><th>Reference</th><th>VESPA</th></tr></thead><tbody><tr><td class="vl">Soprano</td><td class="db">7.6 dB</td><td><audio preload="none" controls src="audio/esmuc_sc2_ft_take1_satb/ref_v1.mp3"></audio></td><td><audio preload="none" controls src="audio/esmuc_sc2_ft_take1_satb/vespa_v1.mp3"></audio></td></tr><tr><td class="vl">Alto</td><td class="db">-0.0 dB</td><td><audio preload="none" controls src="audio/esmuc_sc2_ft_take1_satb/ref_v2.mp3"></audio></td><td><audio preload="none" controls src="audio/esmuc_sc2_ft_take1_satb/vespa_v2.mp3"></audio></td></tr><tr><td class="vl">Tenor</td><td class="db">2.1 dB</td><td><audio preload="none" controls src="audio/esmuc_sc2_ft_take1_satb/ref_v3.mp3"></audio></td><td><audio preload="none" controls src="audio/esmuc_sc2_ft_take1_satb/vespa_v3.mp3"></audio></td></tr><tr><td class="vl">Bass</td><td class="db">4.6 dB</td><td><audio preload="none" controls src="audio/esmuc_sc2_ft_take1_satb/ref_v4.mp3"></audio></td><td><audio preload="none" controls src="audio/esmuc_sc2_ft_take1_satb/vespa_v4.mp3"></audio></td></tr></tbody></table></details>
+</article></div>
+  </div>
+  <div class="dset" data-set="dcs" hidden>
+  <h3 class="set">Dagstuhl ChoirSet (unseen)</h3>
+  <div class="grid">
+<article class="card" data-id="dcs_li_quartetb_take04_st" data-v="2">
+  <div class="card-h"><h3>Dagstuhl ChoirSet &mdash; Quartet B, take 4</h3>
+    <span class="badge hi">2 voices &middot; 14.8 dB</span></div>
+  <p class="clip">6&ndash;18 s of the recording</p>
+  <div class="mixer">
+    <button type="button" class="play" aria-label="Play">&#9654; Play</button>
+    <span class="src" role="group" aria-label="Source"><button type="button" data-src="vespa" aria-pressed="true">VESPA</button><button type="button" data-src="ref" aria-pressed="false">Reference</button><button type="button" data-src="mix" aria-pressed="false">Mixture</button></span>
+  </div>
+  <div class="chips"></div>
+  <div class="plot"><div class="playhead"></div></div>
+  <p class="cap">Lines: the F<sub>0</sub> the transcriber predicts for each separated voice. Click a line to solo that voice from there; use the voice buttons to mute or unmute voices.</p>
+  <details><summary>Per-voice files</summary>
+  <table class="voices"><thead><tr><th></th><th>SI-SDR</th><th>Reference</th><th>VESPA</th></tr></thead><tbody><tr><td class="vl">Soprano</td><td class="db">16.9 dB</td><td><audio preload="none" controls src="audio/dcs_li_quartetb_take04_st/ref_v1.mp3"></audio></td><td><audio preload="none" controls src="audio/dcs_li_quartetb_take04_st/vespa_v1.mp3"></audio></td></tr><tr><td class="vl">Tenor</td><td class="db">12.6 dB</td><td><audio preload="none" controls src="audio/dcs_li_quartetb_take04_st/ref_v2.mp3"></audio></td><td><audio preload="none" controls src="audio/dcs_li_quartetb_take04_st/vespa_v2.mp3"></audio></td></tr></tbody></table></details>
+</article>
+<article class="card" data-id="dcs_tp_quarteta_take02_sat" data-v="3">
+  <div class="card-h"><h3>Dagstuhl ChoirSet &mdash; Quartet A, take 2</h3>
+    <span class="badge hi">3 voices &middot; 9.5 dB</span></div>
+  <p class="clip">2&ndash;14 s of the recording</p>
+  <div class="mixer">
+    <button type="button" class="play" aria-label="Play">&#9654; Play</button>
+    <span class="src" role="group" aria-label="Source"><button type="button" data-src="vespa" aria-pressed="true">VESPA</button><button type="button" data-src="ref" aria-pressed="false">Reference</button><button type="button" data-src="mix" aria-pressed="false">Mixture</button></span>
+  </div>
+  <div class="chips"></div>
+  <div class="plot"><div class="playhead"></div></div>
+  <p class="cap">Lines: the F<sub>0</sub> the transcriber predicts for each separated voice. Click a line to solo that voice from there; use the voice buttons to mute or unmute voices.</p>
+  <details><summary>Per-voice files</summary>
+  <table class="voices"><thead><tr><th></th><th>SI-SDR</th><th>Reference</th><th>VESPA</th></tr></thead><tbody><tr><td class="vl">Soprano</td><td class="db">7.3 dB</td><td><audio preload="none" controls src="audio/dcs_tp_quarteta_take02_sat/ref_v1.mp3"></audio></td><td><audio preload="none" controls src="audio/dcs_tp_quarteta_take02_sat/vespa_v1.mp3"></audio></td></tr><tr><td class="vl">Alto</td><td class="db">10.2 dB</td><td><audio preload="none" controls src="audio/dcs_tp_quarteta_take02_sat/ref_v2.mp3"></audio></td><td><audio preload="none" controls src="audio/dcs_tp_quarteta_take02_sat/vespa_v2.mp3"></audio></td></tr><tr><td class="vl">Tenor</td><td class="db">11.1 dB</td><td><audio preload="none" controls src="audio/dcs_tp_quarteta_take02_sat/ref_v3.mp3"></audio></td><td><audio preload="none" controls src="audio/dcs_tp_quarteta_take02_sat/vespa_v3.mp3"></audio></td></tr></tbody></table></details>
+</article>
+<article class="card" data-id="dcs_tp_quarteta_take01_satb" data-v="4">
+  <div class="card-h"><h3>Dagstuhl ChoirSet &mdash; Quartet A, take 1</h3>
+    <span class="badge mid">4 voices &middot; 6.7 dB</span></div>
+  <p class="clip">10&ndash;22 s of the recording</p>
+  <div class="mixer">
+    <button type="button" class="play" aria-label="Play">&#9654; Play</button>
+    <span class="src" role="group" aria-label="Source"><button type="button" data-src="vespa" aria-pressed="true">VESPA</button><button type="button" data-src="ref" aria-pressed="false">Reference</button><button type="button" data-src="mix" aria-pressed="false">Mixture</button></span>
+  </div>
+  <div class="chips"></div>
+  <div class="plot"><div class="playhead"></div></div>
+  <p class="cap">Lines: the F<sub>0</sub> the transcriber predicts for each separated voice. Click a line to solo that voice from there; use the voice buttons to mute or unmute voices.</p>
+  <details><summary>Per-voice files</summary>
+  <table class="voices"><thead><tr><th></th><th>SI-SDR</th><th>Reference</th><th>VESPA</th></tr></thead><tbody><tr><td class="vl">Soprano</td><td class="db">11.4 dB</td><td><audio preload="none" controls src="audio/dcs_tp_quarteta_take01_satb/ref_v1.mp3"></audio></td><td><audio preload="none" controls src="audio/dcs_tp_quarteta_take01_satb/vespa_v1.mp3"></audio></td></tr><tr><td class="vl">Alto</td><td class="db">5.4 dB</td><td><audio preload="none" controls src="audio/dcs_tp_quarteta_take01_satb/ref_v2.mp3"></audio></td><td><audio preload="none" controls src="audio/dcs_tp_quarteta_take01_satb/vespa_v2.mp3"></audio></td></tr><tr><td class="vl">Tenor</td><td class="db">10.0 dB</td><td><audio preload="none" controls src="audio/dcs_tp_quarteta_take01_satb/ref_v3.mp3"></audio></td><td><audio preload="none" controls src="audio/dcs_tp_quarteta_take01_satb/vespa_v3.mp3"></audio></td></tr><tr><td class="vl">Bass</td><td class="db">-0.0 dB</td><td><audio preload="none" controls src="audio/dcs_tp_quarteta_take01_satb/ref_v4.mp3"></audio></td><td><audio preload="none" controls src="audio/dcs_tp_quarteta_take01_satb/vespa_v4.mp3"></audio></td></tr></tbody></table></details>
+</article></div>
+  </div>
+  <div class="dset" data-set="cant" hidden>
+  <h3 class="set">Cantoria (not used to train the separation head)</h3>
+  <div class="grid">
+<article class="card" data-id="cantoria_ejb1_b_s" data-v="2">
+  <div class="card-h"><h3>Cantoria &mdash; EJB1</h3>
+    <span class="badge hi">2 voices &middot; 24.9 dB</span></div>
+  <p class="clip">9&ndash;21 s of the recording</p>
+  <div class="mixer">
+    <button type="button" class="play" aria-label="Play">&#9654; Play</button>
+    <span class="src" role="group" aria-label="Source"><button type="button" data-src="vespa" aria-pressed="true">VESPA</button><button type="button" data-src="ref" aria-pressed="false">Reference</button><button type="button" data-src="mix" aria-pressed="false">Mixture</button></span>
+  </div>
+  <div class="chips"></div>
+  <div class="plot"><div class="playhead"></div></div>
+  <p class="cap">Lines: the F<sub>0</sub> the transcriber predicts for each separated voice. Click a line to solo that voice from there; use the voice buttons to mute or unmute voices.</p>
+  <details><summary>Per-voice files</summary>
+  <table class="voices"><thead><tr><th></th><th>SI-SDR</th><th>Reference</th><th>VESPA</th></tr></thead><tbody><tr><td class="vl">Cantoria_EJB1_B</td><td class="db">23.8 dB</td><td><audio preload="none" controls src="audio/cantoria_ejb1_b_s/ref_v1.mp3"></audio></td><td><audio preload="none" controls src="audio/cantoria_ejb1_b_s/vespa_v1.mp3"></audio></td></tr><tr><td class="vl">Cantoria_EJB1_S</td><td class="db">25.9 dB</td><td><audio preload="none" controls src="audio/cantoria_ejb1_b_s/ref_v2.mp3"></audio></td><td><audio preload="none" controls src="audio/cantoria_ejb1_b_s/vespa_v2.mp3"></audio></td></tr></tbody></table></details>
+</article>
+<article class="card" data-id="cantoria_lng_a_b_s" data-v="3">
+  <div class="card-h"><h3>Cantoria &mdash; LNG</h3>
+    <span class="badge hi">3 voices &middot; 12.1 dB</span></div>
+  <p class="clip">16&ndash;28 s of the recording</p>
+  <div class="mixer">
+    <button type="button" class="play" aria-label="Play">&#9654; Play</button>
+    <span class="src" role="group" aria-label="Source"><button type="button" data-src="vespa" aria-pressed="true">VESPA</button><button type="button" data-src="ref" aria-pressed="false">Reference</button><button type="button" data-src="mix" aria-pressed="false">Mixture</button></span>
+  </div>
+  <div class="chips"></div>
+  <div class="plot"><div class="playhead"></div></div>
+  <p class="cap">Lines: the F<sub>0</sub> the transcriber predicts for each separated voice. Click a line to solo that voice from there; use the voice buttons to mute or unmute voices.</p>
+  <details><summary>Per-voice files</summary>
+  <table class="voices"><thead><tr><th></th><th>SI-SDR</th><th>Reference</th><th>VESPA</th></tr></thead><tbody><tr><td class="vl">Cantoria_LNG_A</td><td class="db">8.2 dB</td><td><audio preload="none" controls src="audio/cantoria_lng_a_b_s/ref_v1.mp3"></audio></td><td><audio preload="none" controls src="audio/cantoria_lng_a_b_s/vespa_v1.mp3"></audio></td></tr><tr><td class="vl">Cantoria_LNG_B</td><td class="db">3.4 dB</td><td><audio preload="none" controls src="audio/cantoria_lng_a_b_s/ref_v2.mp3"></audio></td><td><audio preload="none" controls src="audio/cantoria_lng_a_b_s/vespa_v2.mp3"></audio></td></tr><tr><td class="vl">Cantoria_LNG_S</td><td class="db">24.6 dB</td><td><audio preload="none" controls src="audio/cantoria_lng_a_b_s/ref_v3.mp3"></audio></td><td><audio preload="none" controls src="audio/cantoria_lng_a_b_s/vespa_v3.mp3"></audio></td></tr></tbody></table></details>
+</article>
+<article class="card" data-id="cantoria_rrc_a_b_s_t" data-v="4">
+  <div class="card-h"><h3>Cantoria &mdash; RRC</h3>
+    <span class="badge mid">4 voices &middot; 7.6 dB</span></div>
+  <p class="clip">1&ndash;13 s of the recording</p>
+  <div class="mixer">
+    <button type="button" class="play" aria-label="Play">&#9654; Play</button>
+    <span class="src" role="group" aria-label="Source"><button type="button" data-src="vespa" aria-pressed="true">VESPA</button><button type="button" data-src="ref" aria-pressed="false">Reference</button><button type="button" data-src="mix" aria-pressed="false">Mixture</button></span>
+  </div>
+  <div class="chips"></div>
+  <div class="plot"><div class="playhead"></div></div>
+  <p class="cap">Lines: the F<sub>0</sub> the transcriber predicts for each separated voice. Click a line to solo that voice from there; use the voice buttons to mute or unmute voices.</p>
+  <details><summary>Per-voice files</summary>
+  <table class="voices"><thead><tr><th></th><th>SI-SDR</th><th>Reference</th><th>VESPA</th></tr></thead><tbody><tr><td class="vl">Cantoria_RRC_A</td><td class="db">6.2 dB</td><td><audio preload="none" controls src="audio/cantoria_rrc_a_b_s_t/ref_v1.mp3"></audio></td><td><audio preload="none" controls src="audio/cantoria_rrc_a_b_s_t/vespa_v1.mp3"></audio></td></tr><tr><td class="vl">Cantoria_RRC_B</td><td class="db">12.0 dB</td><td><audio preload="none" controls src="audio/cantoria_rrc_a_b_s_t/ref_v2.mp3"></audio></td><td><audio preload="none" controls src="audio/cantoria_rrc_a_b_s_t/vespa_v2.mp3"></audio></td></tr><tr><td class="vl">Cantoria_RRC_S</td><td class="db">10.7 dB</td><td><audio preload="none" controls src="audio/cantoria_rrc_a_b_s_t/ref_v3.mp3"></audio></td><td><audio preload="none" controls src="audio/cantoria_rrc_a_b_s_t/vespa_v3.mp3"></audio></td></tr><tr><td class="vl">Cantoria_RRC_T</td><td class="db">1.5 dB</td><td><audio preload="none" controls src="audio/cantoria_rrc_a_b_s_t/ref_v4.mp3"></audio></td><td><audio preload="none" controls src="audio/cantoria_rrc_a_b_s_t/vespa_v4.mp3"></audio></td></tr></tbody></table></details>
+</article></div>
+  </div>
+</section>
+
+<section id="method"><div class="prose">
+  <h2>Method</h2>
+  <p class="lead">VESPA separates singers by first transcribing them. A frozen voice-flexible multi-pitch estimator
+  (<a href="https://junst.github.io/M0TET/">M0TET</a>) assigns each singer to one of five slots and predicts that singer's
+  F<sub>0</sub>, voicing and timbre embedding. VESPA turns each slot's F<sub>0</sub> into a harmonic comb and refines it
+  with a 3.6M-parameter mask head on the mixture STFT.</p>
+  <div class="arch">
+    <div class="blk"><b>Mixture</b><span>a cappella recording, any number of singers up to five</span></div><div class="arr">&rarr;</div>
+    <div class="blk"><b>Frozen transcriber</b><span>per-slot F<sub>0</sub>, voicing and timbre; no voice-role labels</span></div><div class="arr">&rarr;</div>
+    <div class="blk"><b>Harmonic prior</b><span>a comb at the harmonics of each slot's F<sub>0</sub></span></div><div class="arr">&rarr;</div>
+    <div class="blk out"><b>Mask head</b><span>per-slot STFT mask &rarr; one waveform per singer</span></div>
+  </div>
+  <p>Because the slots come from the transcriber, the number of singers does not need to be given: slots the
+  transcriber leaves silent produce no output. Each separated voice comes with its pitch track, activity and a timbre embedding.</p>
+</div>
+  <figure><img src="images/vespa_architecture.png" alt="VESPA architecture: the frozen transcriber produces per-slot F0, which forms a harmonic prior for the mask head.">
+    <figcaption>VESPA pipeline. Only the mask head is trained.</figcaption></figure>
+  <figure><img src="images/prior_to_mask.png" alt="From the harmonic comb prior to the learned mask for one voice of a four-part mixture.">
+    <figcaption>From comb to mask for one voice of an unseen four-part jaCappella mixture. The head keeps the harmonics
+    that belong to the voice and suppresses those of the other singers.</figcaption></figure>
+</section>
+
+<section id="results"><div class="prose">
+  <h2>Results</h2>
+  <p>SI-SDR (dB) on the jaCappella test songs by number of voices, and on corpora unseen in training.
+  Slots are matched to the reference voices.</p>
+  <div class="tbl"><table class="res"><thead>
+    <tr><th>method</th><th>all</th><th>2</th><th>3</th><th>4</th><th>5</th><th>CSD</th><th>Cantoria</th><th>Dagstuhl</th><th>ESMUC</th></tr></thead>
+    <tbody>
+    <tr><td>Mixture (no separation)</td><td>&minus;2.7</td><td>0.0</td><td>&minus;3.6</td><td>&minus;5.6</td><td>&minus;7.0</td><td>&minus;4.8</td><td>&minus;1.8</td><td>&minus;1.6</td><td>&minus;1.8</td></tr>
+    <tr><td>SepFormer</td><td>6.5</td><td>13.4</td><td>3.3</td><td>0.6</td><td>&minus;0.7</td><td>2.0</td><td>8.0</td><td>5.4</td><td>0.9</td></tr>
+    <tr><td>TF-GridNet</td><td>8.4</td><td>12.9</td><td>7.5</td><td>3.0</td><td>&minus;0.4</td><td>0.2</td><td>5.2</td><td>3.5</td><td>1.0</td></tr>
+    <tr class="ours"><td>VESPA</td><td>8.6</td><td>12.3</td><td>7.5</td><td>4.5</td><td>1.8</td><td>3.6</td><td>6.5</td><td>5.3</td><td>2.6</td></tr>
+    </tbody></table></div>
+  <p>The gain over blind separators grows with the number of voices, and VESPA predicts the number of active singers
+  exactly for 96% of the test mixtures. In a MUSHRA listening test, listeners rated VESPA 8.5 points above TF-GridNet on average.</p>
+</div></section>
+
+<section id="usage"><div class="prose">
+  <h2>Usage</h2>
+<pre><code>git clone https://github.com/Junst/VESPA.git &amp;&amp; cd VESPA
+pip install -e .
+
+python examples/separate.py ensemble.wav --out ensemble_voices/</code></pre>
+<pre><code>import soundfile as sf
+from vespa import VESPA
+
+model = VESPA.from_pretrained()          # weights from the Hugging Face Hub
+audio, sr = sf.read("ensemble.wav")
+out = model.separate(audio, sr)
+out["sources"]   # (5, L) one waveform per slot
+out["active"]    # (5,) True for slots that carry a singer
+out["f0"]        # (5, T) Hz per slot, 0 where silent</code></pre>
+  <h2 style="margin-top:28px">Citation</h2>
+<pre><code>@inproceedings{koh2027vespa,
+  title     = {{VESPA}: Voice-flexible Ensemble Separation via Pitch-informed Analysis},
+  author    = {Koh, Junyoung and Kim, Jungwoo and Sesmat, Thomas and Tok, Zeynel and Kim, Carl S.},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027}
+}</code></pre>
+</div></section>
+
+<footer>VESPA &middot; Junyoung Koh, Jungwoo Kim, Thomas Sesmat, Zeynel Tok and Carl S. Kim, AAAI 2027.<br>Demo excerpts from
+jaCappella, the ESMUC Choir Dataset, Dagstuhl ChoirSet and Cantoria are used under their respective licenses for research demonstration.</footer>
+
+<script>
+(function(){
+  var b=document.getElementById('themeBtn'),root=document.documentElement;
+  function sync(){var d=root.getAttribute('data-theme')==='dark';b.textContent=d?'Light mode':'Dark mode';b.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}
+  b.addEventListener('click',function(){var t=root.getAttribute('data-theme')==='dark'?'light':'dark';root.setAttribute('data-theme',t);try{localStorage.setItem('vespa-theme',t)}catch(e){}sync();});
+  sync();
+})();
+const COLS=['#d6336c','#1c7ed6','#2f9e44','#e8590c','#7048e8'];
+let ctx=null, current=null;
+const dsel=document.getElementById('dsel');
+dsel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  dsel.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.querySelectorAll('.dset').forEach(d=>d.hidden=d.dataset.set!==b.dataset.set);
+  if(current)current.stop(); document.querySelectorAll('audio').forEach(a=>a.pause());});
+
+function Player(card, D){
+  const id=card.dataset.id, V=+card.dataset.v, dur=D.dur, hop=D.hop_s;
+  const btn=card.querySelector('.play'), chips=card.querySelector('.chips'), plot=card.querySelector('.plot'), line=card.querySelector('.playhead');
+  const srcBtns=[...card.querySelectorAll('.src button')];
+  let bufs=null, nodes=[], t0=0, off=0, playing=false, src='vespa', raf=0;
+  const on=Array(V).fill(true);
+  // chips
+  chips.innerHTML=D.voices.map((n,k)=>`<button type="button" aria-pressed="true" style="--c:${COLS[k%5]}"><i></i>${n} <small>${D.sisdr[k].toFixed(1)} dB</small></button>`).join('');
+  const chipBtns=[...chips.querySelectorAll('button')];
+  // plot
+  const W=1000,H=300,P={l:40,r:8,t:10,b:26}, n=D.f0[0].length;
+  const all=[].concat(...D.f0).filter(v=>v>0).map(v=>Math.log2(v));
+  const lo=Math.floor(Math.min(...all)*12)/12-0.15, hi=Math.ceil(Math.max(...all)*12)/12+0.15;
+  const X=t=>P.l+(t/dur)*(W-P.l-P.r), Y=f=>P.t+(1-(Math.log2(f)-lo)/(hi-lo))*(H-P.t-P.b);
+  const path=a=>{let d='',st=false;a.forEach((f,i)=>{if(f>0){d+=(st?'L':'M')+X(i*hop).toFixed(1)+' '+Y(f).toFixed(1);st=true}else st=false});return d};
+  let g='';
+  for(let o=Math.ceil(lo);o<=hi;o++){const y=P.t+(1-(o-lo)/(hi-lo))*(H-P.t-P.b);g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y}" y2="${y}" stroke="var(--grid)"/><text x="${P.l-6}" y="${y+4}" font-size="12" text-anchor="end" fill="var(--tick)">C${o-4}</text>`}
+  for(let t=0;t<=dur;t+=2){g+=`<text x="${X(t)}" y="${H-8}" font-size="12" text-anchor="middle" fill="var(--tick)">${t}s</text>`}
+  D.f0.forEach((a,k)=>g+=`<path class="pv" data-k="${k}" d="${path(a)}" stroke="${COLS[k%5]}" stroke-width="2.4" fill="none" stroke-linejoin="round"/>`);
+  plot.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Predicted F0 of each separated voice; click a line to solo that voice">${g}</svg>`);
+  const svg=plot.querySelector('svg'), paths=[...svg.querySelectorAll('.pv')];
+  function style(){chipBtns.forEach((b,k)=>b.setAttribute('aria-pressed',on[k]));
+    paths.forEach((p,k)=>p.setAttribute('stroke-opacity',on[k]?1:.18));
+    chips.dataset.disabled=src==='mix';}
+  async function load(){
+    if(bufs)return; btn.textContent='Loading…';
+    ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();
+    const get=u=>fetch(u).then(r=>r.arrayBuffer()).then(b=>new Promise((res,rej)=>ctx.decodeAudioData(b,res,rej)));
+    const base=`audio/${id}/`;
+    const [mix,...rest]=await Promise.all([get(base+'mixture.mp3'),...[...Array(V).keys()].map(k=>get(base+`vespa_v${k+1}.mp3`)),...[...Array(V).keys()].map(k=>get(base+`ref_v${k+1}.mp3`))]);
+    bufs={mix:[mix],vespa:rest.slice(0,V),ref:rest.slice(V)};
+  }
+  function pos(){return playing?Math.min(dur,off+ctx.currentTime-t0):off}
+  function tick(){const f=Math.max(0,Math.min(1,pos()/dur));line.style.left=((P.l+f*(W-P.l-P.r))/W*100).toFixed(2)+'%';
+    if(playing&&pos()>=dur-0.02){stop();off=0;return}
+    if(playing)raf=requestAnimationFrame(tick);}
+  function startNodes(at){
+    nodes=bufs[src].map((b,k)=>{const s=ctx.createBufferSource();s.buffer=b;const gn=ctx.createGain();
+      gn.gain.value=(src==='mix'||on[k])?1:0;s.connect(gn).connect(ctx.destination);s.start(0,Math.min(at,b.duration-0.01));return {s,gn,k}});
+    t0=ctx.currentTime;off=at;playing=true;plot.classList.add('playing');btn.innerHTML='&#10074;&#10074; Pause';raf=requestAnimationFrame(tick);}
+  function kill(){nodes.forEach(n=>{try{n.s.stop()}catch(e){}});nodes=[];cancelAnimationFrame(raf);}
+  function stop(){if(!playing)return;off=pos();kill();playing=false;plot.classList.remove('playing');btn.innerHTML='&#9654; Play';}
+  async function play(at){
+    if(current&&current!==api)current.stop(); document.querySelectorAll('audio').forEach(a=>a.pause());
+    current=api; await load(); if(ctx.state==='suspended')await ctx.resume(); kill(); startNodes(at==null?(off>=dur-0.05?0:off):at);}
+  btn.addEventListener('click',()=>playing?stop():play());
+  srcBtns.forEach(b=>b.addEventListener('click',()=>{src=b.dataset.src;srcBtns.forEach(x=>x.setAttribute('aria-pressed',x===b));style();
+    if(playing){const p=pos();kill();startNodes(p)}}));
+  chipBtns.forEach((b,k)=>b.addEventListener('click',()=>{if(src==='mix')return;on[k]=!on[k];style();
+    nodes.forEach(n=>{if(n.k===k)n.gn.gain.setTargetAtTime(on[k]?1:0,ctx.currentTime,0.01)})}));
+  svg.addEventListener('click',ev=>{
+    const r=svg.getBoundingClientRect(), x=(ev.clientX-r.left)/r.width*W, y=(ev.clientY-r.top)/r.height*H;
+    const t=Math.max(0,Math.min(dur-0.05,(x-P.l)/(W-P.l-P.r)*dur)), i=Math.min(n-1,Math.round(t/hop));
+    let best=-1,bd=1e9;
+    D.f0.forEach((a,k)=>{for(let d=-10;d<=10;d++){const f=a[i+d];if(f>0){const dist=Math.abs(Y(f)-y)+Math.abs(d)*0.5;if(dist<bd){bd=dist;best=k}}}});
+    if(best<0||bd>40)return;
+    for(let k=0;k<V;k++)on[k]=k===best;
+    if(src==='mix'){src='vespa';srcBtns.forEach(x=>x.setAttribute('aria-pressed',x.dataset.src==='vespa'))}
+    style(); play(t);
+  });
+  card.querySelectorAll('audio').forEach(a=>a.addEventListener('play',()=>{if(current)current.stop();document.querySelectorAll('audio').forEach(o=>{if(o!==a)o.pause()})}));
+  style();
+  const api={stop};
+  return api;
+}
+fetch('data.json').then(r=>r.json()).then(J=>document.querySelectorAll('.card').forEach(c=>{if(J[c.dataset.id])Player(c,J[c.dataset.id])}));
+</script>
+</body></html>
