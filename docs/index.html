@@ -269,17 +269,16 @@ footer{max-width:1100px;margin:40px auto 0;padding:24px 16px 60px;color:var(--mu
 
 <section id="results"><div class="prose">
   <h2>Results</h2>
-  <p>SI-SDR (dB) on the jaCappella test songs by number of voices, and on other corpora: Dagstuhl and ESMUC are unseen by every model; CSD and Cantoria are unseen by the separation head but in the transcriber's training data.
-  Slots are matched to the reference voices.</p>
+  <p>SI-SDR (dB) on the jaCappella test songs by number of voices, and on other datasets.</p>
   <div class="tbl"><table class="res"><thead>
     <tr><th>method</th><th>all</th><th>2</th><th>3</th><th>4</th><th>5</th><th>CSD</th><th>Cantoria</th><th>Dagstuhl</th><th>ESMUC</th></tr></thead>
     <tbody>
     <tr><td>Mixture (no separation)</td><td>&minus;2.7</td><td>0.0</td><td>&minus;3.6</td><td>&minus;5.6</td><td>&minus;7.0</td><td>&minus;4.8</td><td>&minus;1.8</td><td>&minus;1.6</td><td>&minus;1.8</td></tr>
+    <tr><td>ACappellaSet HTDemucs</td><td>5.3</td><td>8.5</td><td>4.6</td><td>1.7</td><td>&minus;1.0</td><td>&minus;0.2</td><td>3.5</td><td>2.7</td><td>0.7</td></tr>
+    <tr><td>VESPA w/o pitch</td><td>7.2</td><td>11.6</td><td>5.9</td><td>2.2</td><td>&minus;0.3</td><td>0.3</td><td>2.6</td><td>4.3</td><td>2.4</td></tr>
     <tr><td>TF-GridNet</td><td>8.4</td><td>12.9</td><td>7.5</td><td>3.0</td><td>&minus;0.4</td><td>0.2</td><td>5.2</td><td>3.5</td><td>1.0</td></tr>
     <tr class="ours"><td>VESPA</td><td>8.6</td><td>12.3</td><td>7.5</td><td>4.5</td><td>1.8</td><td>3.6</td><td>6.5</td><td>5.3</td><td>2.6</td></tr>
     </tbody></table></div>
-  <p>The gain over blind separators grows with the number of voices, and VESPA predicts the number of active singers
-  exactly for 96% of the test mixtures. In a MUSHRA listening test, listeners rated VESPA 8.5 points above TF-GridNet on average.</p>
 </div></section>
 
 <section id="usage"><div class="prose">
