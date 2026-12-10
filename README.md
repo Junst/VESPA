@@ -61,33 +61,33 @@ The code is released under the [MIT License](LICENSE). The model weights on the 
 ## Citation
 
 ```bibtex
-@misc{koh2026vespa,
-  title         = {{VESPA}: Voice-flexible Ensemble Separation via Pitch-informed Analysis},
-  author        = {Koh, Junyoung and Kim, Jungwoo and Sesmat, Thomas and Tok, Zeynel and Kim, Carl S.},
-  year          = {2026},
-  eprint        = {2612.13907},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.SD},
-  url           = {https://arxiv.org/abs/2612.13907}
+@misc{koh2026vespavoiceflexibleensembleseparation,
+      title={VESPA: Voice-flexible Ensemble Separation via Pitch-informed Analysis}, 
+      author={Junyoung Koh and Jungwoo Kim and Thomas Sesmat and Zeynel Tok and Carl S. Kim},
+      year={2026},
+      eprint={2612.13907},
+      archivePrefix={arXiv},
+      primaryClass={cs.SD},
+      url={https://arxiv.org/abs/2612.13907}, 
 }
 
-@misc{koh2026m0tet,
-  title         = {{M0TET}: Role-agnostic Multi-pitch Estimation for Vocal Ensembles},
-  author        = {Koh, Junyoung and Dong, Hao-Wen},
-  year          = {2026},
-  eprint        = {2612.08680},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.SD},
-  url           = {https://arxiv.org/abs/2612.08680}
+@misc{koh2026m0tetroleagnosticmultipitchestimation,
+      title={M0TET: Role-agnostic Multi-pitch Estimation for Vocal Ensembles}, 
+      author={Junyoung Koh and Hao-Wen Dong},
+      year={2026},
+      eprint={2612.08680},
+      archivePrefix={arXiv},
+      primaryClass={cs.SD},
+      url={https://arxiv.org/abs/2612.08680}, 
 }
 
-@misc{koh2026revisiting,
-  title         = {Revisiting Input Time-frequency Representations in Multi-pitch Estimation for Vocal Ensembles},
-  author        = {Koh, Junyoung and Dong, Hao-Wen},
-  year          = {2026},
-  eprint        = {2610.03656},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.SD},
-  url           = {https://arxiv.org/abs/2610.03656}
+@misc{koh2026revisitinginputtimefrequencyrepresentations,
+      title={Revisiting Input Time-frequency Representations in Multi-pitch Estimation for Vocal Ensembles}, 
+      author={Junyoung Koh and Hao-Wen Dong},
+      year={2026},
+      eprint={2610.03656},
+      archivePrefix={arXiv},
+      primaryClass={cs.SD},
+      url={https://arxiv.org/abs/2610.03656}, 
 }
 ```
