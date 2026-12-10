@@ -1,6 +1,6 @@
 # VESPA: Voice-flexible Ensemble Separation via Pitch-informed Analysis
 
-**[Paper (arXiv)](https://arxiv.org/abs/2612.13907)** · **[Project page](https://junst.github.io/VESPA/)** · **[🤗 Hugging Face](https://huggingface.co/solbon1212/vespa)** · AAAI 2027
+[![arXiv](https://img.shields.io/badge/arXiv-2612.13907-b31b1b?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2612.13907) ![AAAI 2027](https://img.shields.io/badge/AAAI-2027-1f4e9c) [![Project page](https://img.shields.io/badge/Project-Page-2ea44f?logo=googlechrome&logoColor=white)](https://junst.github.io/VESPA/) [![GitHub](https://img.shields.io/badge/GitHub-Code-181717?logo=github&logoColor=white)](https://github.com/Junst/VESPA) [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Model-ffcc4d)](https://huggingface.co/solbon1212/vespa)
 
 VESPA separates an a cappella ensemble recording into one waveform per singer. A frozen
 voice-flexible multi-pitch estimator ([M0TET](https://github.com/Junst/M0TET)) predicts an F0 trajectory,
