@@ -76,7 +76,12 @@ class VESPA(nn.Module):
             if root.is_dir():
                 return lambda f: str(root / f)
             from huggingface_hub import hf_hub_download
-            return lambda f: hf_hub_download(repo, f, revision=revision if repo == repo_or_dir else None, token=token)
+            rev = revision if repo == repo_or_dir else None
+            try:                                      # the Hub counts downloads by the repo's top-level config.json
+                hf_hub_download(repo, "config.json", revision=rev, token=token)
+            except Exception:
+                pass
+            return lambda f: hf_hub_download(repo, f, revision=rev, token=token)
 
         get_h, get_t = getter(repo_or_dir), getter(transcriber)
         cfg = yaml.safe_load(open(get_t("train_config.yaml")))
